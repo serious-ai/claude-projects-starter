@@ -84,7 +84,7 @@ Then send one small real task (about a 20-minute job). Open the thread when it f
 | `docs/` | Guardrails that hold in a project, moving from Claude Code, and starting with documents only. |
 | `.github/pull_request_template.md` | What every thread's change has to show: evidence, deletions, decisions for you. |
 | `scripts/check_brief.py` | Holds the brief's shape. Run `python3 scripts/check_brief.py` or pass a path. |
-| `scripts/check_reviews.py` | Fails a pull request until its review says `Verdict: ready` and nothing has changed since. |
+| `scripts/check_reviews.py` | Holds a pull request until its review says `Verdict: ready` and nothing has changed since. The workflow posts the result as the `review` commit status, pending until then, so require `review` in branch protection. |
 
 ## Links
 
