@@ -48,6 +48,7 @@ Read `docs/start-without-git.md` first. It covers connectors, which reach every 
 3. Install the Claude GitHub App on that repo: https://github.com/apps/claude/installations/new
 4. In Claude Code, create a project, write a one-line goal (an outcome, like you'd hand a capable hire for a quarter), and point it at the repo.
 5. Check thread model and effort in Project settings, General, and set them on purpose.
+6. Require the review. After your first pull request runs, open Settings, Branches, add a rule for `main`, tick **Require status checks to pass before merging**, and pick `review`. Your new repo starts without this, so until you add it the review check reports and holds nothing. GitHub Free can't protect a private repo's branches, so on Free the check stays advisory until the repo goes public or moves to a paid plan (Pro for a personal account, Team for an organization).
 
 The included check (`scripts/check_brief.py`) runs on every pull request and every push to main, and fails if `AGENTS.md` loses one of its five headings or grows past 16,000 characters.
 
@@ -84,7 +85,7 @@ Then send one small real task (about a 20-minute job). Open the thread when it f
 | `docs/` | Guardrails that hold in a project, moving from Claude Code, and starting with documents only. |
 | `.github/pull_request_template.md` | What every thread's change has to show: evidence, deletions, decisions for you. |
 | `scripts/check_brief.py` | Holds the brief's shape. Run `python3 scripts/check_brief.py` or pass a path. |
-| `scripts/check_reviews.py` | Holds a pull request until its review says `Verdict: ready` and nothing has changed since. The workflow posts the result as the `review` commit status, pending until then, so require `review` in branch protection. |
+| `scripts/check_reviews.py` | Holds every pull request, whatever its branch is called, until its review says `Verdict: ready` and nothing has changed since. The workflow posts the result as the `review` commit status: pending while the review is missing or out of date, failure when it says changes needed or names a commit a force-push dropped. It blocks a merge only once you require `review` in branch protection (step 6 of Path 2). |
 
 ## Links
 
