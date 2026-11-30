@@ -20,7 +20,7 @@ Example brief for building a ranked short list for each open role.
 
 - Every must-have on the short list quotes the resume line that meets it.
 - Paste the count: applications read, met all must-haves, short-listed.
-- A reviewer thread checks the top [three] for each role against the resumes, and never reviews its own work.
+- The reviewer subagent checks the top [three] for each role against the resumes.
 
 ## When something is missing
 

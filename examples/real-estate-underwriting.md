@@ -15,7 +15,7 @@ Example brief for underwriting every listing that meets a buy box.
 - New listings arrive in `listings/inbox/` as [exported CSV or listing links].
 - One thread per listing, named `[address]`, writing `listings/[address].md`: comps, price history, rent estimate, repair allowance, and the numbers against the buy box.
 - Underwriting model: `reference/model.md` (formulas and assumptions). Read-only.
-- One reviewer thread checks the math on every underwrite.
+- The reviewer subagent checks the math on every underwrite.
 - At most [three] listing threads at a time.
 
 ## How a thread checks its own work
@@ -23,7 +23,7 @@ Example brief for underwriting every listing that meets a buy box.
 - Every comp lists address, sale date, price, size and distance, with its source and the date read. Comps from the last [12] months only.
 - The full price history for the subject and each comp, from the listing source.
 - Paste each formula with its inputs filled in, so the math can be checked line by line.
-- The reviewer thread recomputes every number and never reviews its own work.
+- The reviewer subagent recomputes every number.
 
 ## When something is missing
 

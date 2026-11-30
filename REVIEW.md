@@ -1,6 +1,6 @@
 # Review instructions
 
-The reviewer thread reads this file before it reviews a pull request. `AGENTS.md` (and `CLAUDE.md`) hold the project itself: the goal, the stack, the conventions. This file is for review alone, so keep project context out of it. Replace each line in [brackets] with your own.
+The `reviewer` subagent (`.claude/agents/reviewer.md`) reads this file before it reviews a pull request or an output. `AGENTS.md` (and `CLAUDE.md`) hold the project itself: the goal, the stack, the conventions. This file is for review alone, so keep project context out of it. Replace each line in [brackets] with your own.
 
 Adapted from the REVIEW.md example in Anthropic's Code Review docs (claude.com/product/code-review) and their "How the Claude Code team does code review" webinar, November 2026.
 

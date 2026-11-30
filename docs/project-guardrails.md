@@ -71,7 +71,7 @@ Swap the grep for your own linter (Vale, a test suite, a script) once it works.
 
 ## 7. Review that keeps up
 
-- One reviewer thread per pull request, with every lens inside it. Several review bots give conflicting advice and fix each other's fixes.
+- One reviewer per pull request, with every lens inside it. Several review bots give conflicting advice and fix each other's fixes.
 - Cap review-and-fix loops at three rounds. Anthropic's code review team saw one pull request run more than fifty rounds overnight before they added the cap.
 - Put review-only rules in `REVIEW.md` (what failure looks like, severity, what to skip, the evidence bar) and project context in `AGENTS.md`.
 - Decide how much human review each kind of change needs. Anthropic's tiers: docs and copy need no person once automated and security review pass, ordinary changes need one, the highest-risk code needs two. Write it down, start strict, and loosen it when you have evidence.

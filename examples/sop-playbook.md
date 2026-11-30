@@ -21,7 +21,7 @@ Example brief for turning scattered SOPs into one searchable playbook. Works wit
 
 - Every page names its source document and section. A step with no source is marked "not in the SOPs."
 - Each department thread pastes a count: source documents read, pages written, gaps found.
-- A reviewer thread spot-checks [three] pages per department against the sources, and never reviews its own work.
+- The reviewer subagent spot-checks [three] pages per department against the sources.
 
 ## When something is missing
 

@@ -29,7 +29,7 @@ Example brief, adapted from a real project that went live November 16, 2026. Swa
 
 - Paste into the pull request: the exact commands run and their output, row counts, and file versions with release dates.
 - The free tool ships with a test that fails the build on any network request, and the pull request shows that test passing.
-- A second thread reviews every pull request, and the reviewer never reviews its own work. Each fix the reviewer asks for becomes a rule in this brief.
+- The reviewer subagent reviews every pull request before it's called done. Each fix the reviewer asks for becomes a rule in this brief.
 - A claim with no pasted evidence counts as unchecked.
 
 ## When something is missing

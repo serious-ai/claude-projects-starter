@@ -30,7 +30,7 @@ List the exact checks, and the evidence each thread pastes back. You're several 
 
 - Before calling anything done, [run `python3 scripts/check_brief.py` and any tests in the repo] and paste the command and its output into the pull request.
 - Every number, claim or quote carries its source (file name and section, or a URL and the date read) in the same line.
-- A second thread reviews every pull request, following `REVIEW.md`, and the reviewer never reviews its own work. One reviewer per pull request.
+- Before calling work done, the thread commits it and runs the `reviewer` subagent (`.claude/agents/reviewer.md`, Fable at high effort) on its branch. It fixes every Important finding and re-runs the reviewer until `reviews/<branch>.md` starts `Verdict: ready`, then pastes the output of `python3 scripts/check_reviews.py` into the pull request. The same check runs on every pull request, so no separate reviewer thread is needed.
 - Findings are Important (blocks the merge), Nit (minor, never blocks) or Pre-existing (a real problem this change didn't introduce).
 - After three review-and-fix rounds, the reviewer stops and asks me instead of starting a fourth.
 - A claim with no pasted evidence counts as unchecked.
@@ -60,7 +60,7 @@ These hold on every run. Hooks and local permission rules don't run in cloud thr
 - Drafts only. No send, post or publish tools, even when a connected account offers them.
 - No patient health information (PHI), client records or client-identifiable data in any cloud thread. Use public data, our own material, or synthetic samples labeled "Sample data."
 - Every pull request follows `.github/pull_request_template.md`: what changed, the evidence (commands run and their output), what was deleted, and the decisions waiting on me.
-- The reviewer thread never reviews its own work, and a pull request waits until a separate reviewer says it's ready.
+- A pull request waits until its Fable review says `Verdict: ready` and the review check passes. The thread that did the work never writes its own verdict.
 - No secrets, passwords or API keys in the repo or in a thread's messages.
 - Local threads start without project memory. Anything a local thread must know lives in this file or the repo's root `CLAUDE.md`. Once a week the coordinator proposes moving what it saved to memory into this file, and I approve it.
 - Prefer deleting over adding. Each pull request names what it removed.

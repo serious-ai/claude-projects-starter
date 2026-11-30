@@ -21,7 +21,7 @@ Example brief for an agency or consultancy reaching back out to past clients.
 
 - Every change cites a URL and the date read, from [2025 or 2026] only.
 - The drafting thread pastes the word count of each draft (under 120 words) and the one fact it leads with.
-- A reviewer thread checks each note against its sources and flags any line the source doesn't support. The reviewer never reviews its own work.
+- The reviewer subagent checks each note against its sources and flags any line the source doesn't support.
 - A claim with no source counts as unchecked.
 
 ## When something is missing
