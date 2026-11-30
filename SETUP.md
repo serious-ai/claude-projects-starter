@@ -33,6 +33,7 @@ Done when the check passes and they've said the brief looks right.
 2. `gh repo create <name> --template serious-ai/claude-projects-starter --private --clone`
 3. Write their brief over `AGENTS.md` in the new repo, commit, and push.
 4. Ask them to install the Claude GitHub App on that repo: https://github.com/apps/claude/installations/new (this is their click).
+5. Tell them the review check holds nothing until they require it, and that this is their click too. After the first pull request runs: Settings, Branches, add a rule for `main`, tick **Require status checks to pass before merging**, pick `review` and set its source to GitHub Actions. A new repo starts without that rule. On GitHub Free a private repo can't have branch protection at all, so say the check stays advisory there until the repo goes public or moves to a paid plan (Pro for a personal account, Team for an organization).
 
 If `gh` isn't installed or signed in, offer to walk them through it (`brew install gh`, then `gh auth login`), or switch to the no-GitHub path. Never create a GitHub account for them.
 
