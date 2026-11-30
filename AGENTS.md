@@ -62,5 +62,6 @@ These hold on every run. Hooks and local permission rules don't run in cloud thr
 - Every pull request follows `.github/pull_request_template.md`: what changed, the evidence (commands run and their output), what was deleted, and the decisions waiting on me.
 - A pull request waits until its Fable review says `Verdict: ready` and the review check passes. The thread that did the work never writes its own verdict.
 - No secrets, passwords or API keys in the repo or in a thread's messages.
+- No scheduled reminders or routines for a thread's own follow-ups (CI, a review, a merge date, a check-in), because each one lands on my routine list. Track them with pull request notifications, thread messages and a dated note in project memory. A routine I ask for ends its run silently unless something needs me.
 - Local threads start without project memory. Anything a local thread must know lives in this file or the repo's root `CLAUDE.md`. Once a week the coordinator proposes moving what it saved to memory into this file, and I approve it.
 - Prefer deleting over adding. Each pull request names what it removed.
