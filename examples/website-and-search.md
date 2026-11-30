@@ -21,7 +21,7 @@ Example brief for working through a site audit, one reviewable change at a time.
 - Build the site locally with [`npm run build`] and paste the last lines of output.
 - Paste a before and after for the issue: the audit row, and the fixed tag, link or score.
 - For a page change, paste a screenshot of the page at phone and desktop width.
-- A reviewer thread checks every pull request, and the reviewer never reviews its own work.
+- The reviewer subagent checks every pull request before it's called done.
 
 ## When something is missing
 

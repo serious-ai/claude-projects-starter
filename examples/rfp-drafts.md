@@ -14,7 +14,7 @@ Example brief for drafting every proposal in the pipeline against past wins.
 - Open RFPs: `rfps/[name]/request.pdf`, plus `rfps/[name]/notes.md` with the due date and our contact.
 - Past wins: `reference/wins/` (proposals that won, with the client's feedback). Read-only.
 - One thread per RFP, named `rfp-[name]`, writing `rfps/[name]/draft.md` and `rfps/[name]/compliance.md`.
-- One reviewer thread checks every draft.
+- The reviewer subagent checks every draft.
 - At most [two] RFP threads at a time, earliest due date first.
 
 ## How a thread checks its own work
@@ -22,7 +22,7 @@ Example brief for drafting every proposal in the pipeline against past wins.
 - `compliance.md` lists every requirement in the RFP with the section of the draft that answers it. Paste the count: requirements found, answered, open.
 - Every claim about our results cites the past win it came from (file and section).
 - Paste the word or page count against the RFP's limit.
-- The reviewer thread reads the RFP fresh, checks the compliance list, and never reviews its own work.
+- The reviewer subagent reads the RFP fresh and checks the compliance list.
 
 ## When something is missing
 
