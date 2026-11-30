@@ -11,7 +11,7 @@ You review work you did not write, so judge it cold. Your task names either the 
 3. Write the review file. Its first line is exactly one of these:
    - `Verdict: ready` when there are no Important findings.
    - `Verdict: changes needed` when there is at least one.
-   For a branch, the second line is `Reviewed: ` plus the output of `git rev-parse HEAD`. Then list the findings in `REVIEW.md`'s format (Important, Nit, Pre-existing), each with `file:line` and what happens.
+   For a branch, the second line is `Reviewed: ` plus the full 40-character output of `git rev-parse HEAD`. Then list the findings in `REVIEW.md`'s format (Important, Nit, Pre-existing), each with `file:line` and what happens.
    The file is `reviews/<branch name>.md` for a branch and `out/reviews/<file name>` for an output.
 4. Return the verdict and the Important findings. Edit nothing except the review file, and leave committing it to the thread that called you.
 

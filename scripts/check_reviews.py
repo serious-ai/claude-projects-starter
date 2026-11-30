@@ -7,14 +7,15 @@ in two shapes, each on only when its folder exists:
 - Outputs (`out/` exists): every out/*.md other than README.md needs out/reviews/<name>
   whose first line is "Verdict: ready".
 - Pull requests (`reviews/` exists): the branch needs reviews/<branch>.md whose first line is
-  "Verdict: ready" and which names the commit it reviewed on a "Reviewed: <sha>" line. Only
-  files under reviews/ may change after that commit, so a review can't go stale. In GitHub
-  this runs on pull requests only (set PR_HEAD_SHA to the pull request's head commit). Run
-  locally, it checks the current branch. The main branch is skipped.
+  "Verdict: ready" and which names the commit it reviewed on a "Reviewed: <40-character sha>"
+  line. Only review files (reviews/, out/reviews/) may change after that commit, so a review
+  can't go stale. In GitHub the branch check runs on pull requests (set PR_HEAD_SHA to the
+  pull request's head commit). Run locally, it checks the current branch. Main is skipped.
 
 Run: python3 scripts/check_reviews.py
 """
 import os
+import re
 import subprocess
 import sys
 from pathlib import Path
@@ -59,11 +60,14 @@ if (root / "reviews").is_dir():
             head = os.environ.get("PR_HEAD_SHA") or git("rev-parse", "HEAD")
             if lines[:1] != ["Verdict: ready"]:
                 problems.append(f"reviews/{branch}.md: not 'Verdict: ready'. Fix the Important findings and re-run the reviewer.")
-            elif not reviewed or git("cat-file", "-e", f"{reviewed}^{{commit}}") is None:
-                problems.append(f"reviews/{branch}.md: no 'Reviewed: <sha>' line naming a commit on this branch.")
+            elif not re.fullmatch(r"[0-9a-f]{40}", reviewed) or git("cat-file", "-e", f"{reviewed}^{{commit}}") is None:
+                problems.append(f"reviews/{branch}.md: needs a 'Reviewed: <full 40-character sha>' line naming a commit on this branch.")
             else:
-                changed = [p for p in (git("diff", "--name-only", reviewed, head) or "").splitlines() if p]
-                stale = [p for p in changed if not p.startswith("reviews/")]
+                diff = git("diff", "--no-renames", "--name-only", reviewed, head)
+                if diff is None:
+                    problems.append(f"reviews/{branch}.md: couldn't diff {reviewed[:7]} against {head}. Fetch full history and re-run.")
+                    diff = ""
+                stale = [p for p in diff.splitlines() if p and not p.startswith(("reviews/", "out/reviews/"))]
                 if stale:
                     problems.append(f"reviews/{branch}.md: reviewed {reviewed[:7]}, but {', '.join(stale[:5])} changed since. Re-run the reviewer.")
 

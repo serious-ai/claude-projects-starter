@@ -49,7 +49,7 @@ Read `docs/start-without-git.md` first. It covers connectors, which reach every 
 4. In Claude Code, create a project, write a one-line goal (an outcome, like you'd hand a capable hire for a quarter), and point it at the repo.
 5. Check thread model and effort in Project settings, General, and set them on purpose.
 
-The included check (`scripts/check_brief.py`) runs on every push and fails if `AGENTS.md` loses one of its five headings or grows past 16,000 characters.
+The included check (`scripts/check_brief.py`) runs on every pull request and every push to main, and fails if `AGENTS.md` loses one of its five headings or grows past 16,000 characters.
 
 ### Path 3: Already on Claude Code
 
