@@ -16,7 +16,7 @@ The same brief works today in a Claude chat Project (as its custom instructions)
 
 Add this line to the brief, so every thread gets an independent check with no reviewer thread to start: "Before calling an output done, start a subagent on the strongest model (Fable) at high effort. Tell it to read the brief and the output cold, open every source the output cites, and return `Verdict: ready` or `Verdict: changes needed` with each Important finding. Fix every Important finding and re-run it until it says ready, three rounds at most, then post the verdict with the output."
 
-Without a repo there's no check to hold that line, so it rests on the threads following the brief. A repo adds `scripts/check_reviews.py`, which fails any work without a ready review.
+Without a repo there's no check to hold that line, so it rests on the threads following the brief. A repo adds `scripts/check_reviews.py`, which holds any work without a ready review (its `review` commit status stays pending).
 
 ## Switch off connectors first
 
