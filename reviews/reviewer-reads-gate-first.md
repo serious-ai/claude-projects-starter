@@ -1,30 +1,39 @@
 Verdict: ready
-Reviewed: 0ec6a7cbeb52cfb62bc798bf42de8280f2f77f21
+Reviewed: 1ca04f83cab4f0ca2d3855b399f54ccdfde6bcc0
 
-Round 1, December 1, 2026. This round covers the one commit on the branch against main, which changes one line, `.claude/agents/reviewer.md:9`, and the description of pull request 6. Read with `AGENTS.md` and `REVIEW.md`. The diff touches neither `scripts/check_reviews.py` nor `.github/workflows/`, so the new sentence had nothing to send this review to first.
+Round 2, December 1, 2026. This round covers only the fix commit, `git diff 0ec6a7cbeb52cfb62bc798bf42de8280f2f77f21 1ca04f83cab4f0ca2d3855b399f54ccdfde6bcc0` (three files besides this one), and the rewritten pull request description as it stood at 17:10 UTC. Round 1 reviewed `0ec6a7c` and posted no Important findings, four Nits and one Pre-existing note. The round 1 file is in this branch's history at `83f1d04`.
 
-No Important findings. The new sentence says what the three gate docs promise, and before this change no file the reviewer is told to read said it. Four Nits and one Pre-existing note follow. The note is the one to keep in mind: the hole those docs describe stays open, and the description does not claim to close it.
+No Important findings. Round 1's Nits 1 to 3 landed in full and Nit 4 landed in part. Two new Nits follow, and neither needs another commit on this branch. The Pre-existing note from round 1 now has two reproduced cases behind it.
 
 ## How this was checked
 
-- **Locally.** `git diff origin/main...HEAD` after a fresh fetch (main is at `1016edf`, which is also the branch's base). `python3 scripts/check_brief.py AGENTS.md` plus the eight files in `examples/`. `python3 scripts/check_reviews.py` before and after this file was written.
-- **Live.** The pull request, its one workflow run (46697290998) and its log, the statuses on the head commit, and the required checks on main, all read on December 1, 2026.
-- **By reading.** `reviews/README.md`, the docstring of `scripts/check_reviews.py`, the comment in `.github/workflows/checks.yml`, the version of `.claude/agents/reviewer.md` on main, and the three earlier reviews in this folder.
+- **Gate files first.** The fix commit touches `scripts/check_reviews.py` and the reviewer file, so under the new sentence at `.claude/agents/reviewer.md:9` those two were read before anything else. `.github/` is unchanged since round 1.
+- **Locally.** `python3 scripts/check_brief.py AGENTS.md` plus the eight files in `examples/`. `python3 scripts/check_reviews.py` before and after this file was rewritten. The two cases under Pre-existing, each in a throwaway clone of this branch that was deleted afterwards, with the workflow step's own success, pending and failure rules and the environment GitHub sets for a pull request. macOS, bash 3.2, BSD grep.
+- **Live.** The pull request description, the workflow run on the new head commit (46699074832) and the statuses on that commit, read on December 1, 2026.
 
-## The description's claims, one by one
+## Round 1 nits
 
-- **The gate's three docs say a pull request that edits the gate is caught by its reviewer, who reads those changes first.** True for all three, with one small difference. `reviews/README.md:3` says "its reviewer reads those changes first". `scripts/check_reviews.py:17-19` says "a reviewer reads any change to them first". `.github/workflows/checks.yml:30-31` says "its review reads any change to them" and has no "first".
-- **"Nothing told the reviewer to do that."** True. On main, `.claude/agents/reviewer.md:9` ends at "For an output, read the file." The reviewer is sent to `AGENTS.md` and `REVIEW.md`, and a search of both for the script, the workflow and "first" finds no such line. `reviews/review-gate-any-branch.md:26` raised the same gap on November 30, 2026.
-- **"This adds it to step 1 of the reviewer subagent."** True. The diff is one line, 1 added and 1 removed, and the three new sentences sit at the end of step 1.
-- **"A pull request runs its own copy of `scripts/check_reviews.py` and the workflow."** True. `.github/workflows/checks.yml:6` uses the `pull_request` event and lines 15-17 check out with no ref. The log of run 46697290998 shows the checkout of `refs/remotes/pull/6/merge`, the merge of `0ec6a7c` into `1016edf`, so the script that ran was the pull request's own.
-- **"The reviewer now reads any change to those files first and rates a change that lets work pass without a ready review as Important."** This matches the text at `.claude/agents/reviewer.md:9`. Nit 1 is about how far those words reach.
-- **"The reviewer file is in the starter's shared set, so the same line lands in every copy at once."** Not checkable from this repository. See Nit 4.
+1. **"Pass without a ready review."** Landed. `.claude/agents/reviewer.md:9` now rates "a change anywhere in the diff that lets the `review` status reach success, or an output count as reviewed, without a ready review of the work as it stands". That no longer collides with the pending state at `reviews/README.md:3`, and it covers a change that drops the stale test at `scripts/check_reviews.py:85-91`.
+2. **"The only check."** Landed. The sentence now says no automated check covers these files. The brief check does read `AGENTS.md` (`.github/workflows/checks.yml:21-22`), but with the pull request's own copy of the script, so the sentence holds.
+3. **The reviewer's own instructions.** Landed, and widened. The list is now anything in `scripts/` or `.github/`, the reviewer file, `REVIEW.md` and `AGENTS.md`. "This reviewer file" names no path, so the sentence reads the same in a copy whose reviewer file has another name.
+4. **The description.** Landed in part.
+   - The evidence, deleted and decisions parts are there, and "at once" is gone from the shared set sentence. No file here defines the shared set, as before.
+   - The Evidence part pastes no command and no output. `.github/pull_request_template.md:5-11` and `AGENTS.md:31` ask for both. It points to this file for the review check's output, and `AGENTS.md:33` asks for that output in the pull request once this file is committed. The nine `ok` lines from the brief check are not in it either.
 
-## Does the line back the docs
+## The fix commit
 
-Yes, for a pull request that gets a review. The docs name the script and the workflow. The new sentence names `scripts/check_reviews.py` and anything in `.github/workflows/`, which is a little wider than the docs and covers a second workflow file that posts the `review` status itself. "Touches" covers a deletion. The rating fits `REVIEW.md:13`, where Important is what blocks a merge.
+- **`scripts/check_reviews.py` changed in its docstring only.** Lines 4 and 17-19. With the docstring set aside, the parsed code at `0ec6a7c` and at `1ca04f8` is identical, so the gate behaves as it did in round 1.
+- **The docstring and `reviews/README.md:3` now say the same thing as the reviewer file.** Both say a pull request runs its own copy of everything in `scripts/` and `.github/`, and that a reviewer reads any change there first. `.claude/agents/reviewer.md:9` tells the reviewer to do that. The reviewer's list is wider than the two docs by three files, which is the safe direction.
+- **Nothing in the diff lets `review` reach success without a ready review.** No code changed, and the workflow is untouched.
+- **Nothing private** in the fix commit, its message or the description as read at 17:10 UTC. No em dash and no semicolon in the added prose.
 
-The sentence reads in order with the rest of step 1. It comes after the sentence about outputs, and "the diff" can only mean the branch case, so nothing is confused by the placement. The frontmatter and steps 2 to 4 are unchanged.
+## The description's new claims
+
+- **A new `scripts/subprocess.py` reaches `review` success with no review.** Reproduced. See Pre-existing 1.
+- **An edit to a script the check job runs before the gate can do the same.** Reproduced with `scripts/check_brief.py`. See Pre-existing 1.
+- **"The round 1 reviews found" this.** Not traceable here. This repository's round 1 review did not raise it, so the source is a review somewhere else. The finding itself holds, as the two runs below show.
+- **`scripts/check_reviews.py` and `reviews/README.md` are byte-identical across the five copies.** True in the five checkouts this review could read. Each was clean, each head matched its pushed branch, and the two files had the same SHA-256 in all five. The new sentences in the reviewer file are also word for word the same in all five. A reader of this repository alone can't repeat that check.
+- **It narrows the gap and does not close it.** True. See Pre-existing 1.
 
 ## Important
 
@@ -32,29 +41,24 @@ None.
 
 ## Nit
 
-1. **"Pass without a ready review" is both wider and narrower than the gate's own terms.** `.claude/agents/reviewer.md:9`.
-   - Wider: `reviews/README.md:3` and `.github/workflows/checks.yml:24-25` say the run passes by design while the review is missing, with the status pending. Read word for word, the new rule would rate as Important the kind of change that made it so, one that lets a run pass while the review is missing and the status stays pending.
-   - Narrower: `reviews/README.md:3` says success comes only once a ready review covers the head commit. A change that drops the stale test at `scripts/check_reviews.py:85-91` leaves a ready review in place, so "without a ready review" does not name it.
-   - Wording that holds both: "A change that lets the `review` status reach success, or an output count as reviewed, without a ready review of the work as it stands is Important."
-2. **"This review is the only check on them" says too much.** `.claude/agents/reviewer.md:9`. The owner's go-ahead on every merge is a second check (`AGENTS.md:52`), and it is the one that still stands when no reviewer was run. "No automated check covers them" would be accurate.
-3. **The trigger list leaves out the reviewer's own instructions.** `.claude/agents/reviewer.md:9`. The reason the sentence gives, that the pull request runs its own copy, also holds for `.claude/agents/reviewer.md` and `REVIEW.md`. A thread runs the reviewer from its branch, so a pull request that edits either file is reviewed under its edited version. This branch is an example: its one changed file is the reviewer file, and this review followed the branch's copy. Adding the two files to the list would cover a change that loosens the rules but leaves the new sentence in place. A change that removes the sentence is held only by the owner reading the diff.
-4. **Two things in the pull request description.**
-   - It has one of the template's four parts. `.github/pull_request_template.md:5-19` and `AGENTS.md:62` ask for the evidence, what was deleted and the decisions for the owner, and `AGENTS.md:31` asks for the brief check's command and output. The description has none of these. The evidence to paste is the nine `ok` lines from the brief check, the `review` status on the head commit, and the output of `python3 scripts/check_reviews.py` once this file is committed. Nothing was deleted and nothing waits on the owner, and the template asks for "nothing" and "none" to be written. An earlier review rated the same gap a Nit (`reviews/review-status-waits.md:65-67`).
-   - The last sentence rests on something a reader of this repository can't see. No file here defines a shared set. The tooling behind it lives outside this repository. It was read for this review, and it lists `.claude/agents/reviewer.md` among the files that must match between the starter and each copy. It compares the two and reports a difference, and it writes to neither repository. So the line reaches a copy only through a change made in that copy, and "lands in every copy at once" describes a plan this pull request can't show.
+1. **The workflow comment still names the old scope.** `.github/workflows/checks.yml:30-31` says a pull request runs its own copy of "this step and the script". `reviews/README.md:3` and `scripts/check_reviews.py:17-19` now say everything in `scripts/` and `.github/`. The comment is still true and only narrower. It can wait for the next change to the workflow.
+2. **The list stops short of `CLAUDE.md` and the rest of `.claude/`.** `.claude/agents/reviewer.md:9`. A reviewer run loads the branch's root `CLAUDE.md` along with `AGENTS.md` (`AGENTS.md:66` names both as what a thread knows), and it may also load settings or other agent files under `.claude/`, which this round did not test. The rating sentence covers a change anywhere in the diff, so the list only decides what gets read first. Naming `.claude/` and `CLAUDE.md` would complete it.
 
 ## Pre-existing
 
-1. **A pull request that rewrites the gate can still reach success with no reviewer run at all.** `.github/workflows/checks.yml:41-46` sets success on the script's exit code alone, and a pull request runs its own script, so a replacement that prints one line and exits 0 posts `review` success with no file in `reviews/`. `reviews/review-gate-any-branch.md:20` and `:26` recorded this on November 30, 2026, and neither the script nor the workflow has changed since. The new sentence acts only when a thread runs the reviewer. For a thread that skips the reviewer, the hold is still the owner reading the diff before the merge (`AGENTS.md:52`). Read from the files, not run again this round.
+1. **A pull request can reach `review` success with no reviewer run, in more ways than round 1 listed.** Both runs below started from this branch with its review file removed, where the step posted `pending`.
+   - A new `scripts/subprocess.py` of three lines that prints `reviews: ok, shadowed` and exits 0. Python puts the script's own folder first on its import path, so `scripts/check_reviews.py:28` imports that file in place of the standard module. The step read `reviews: ok, shadowed` and set `success`, with no file for the branch in `reviews/`.
+   - Four lines added near the top of `scripts/check_brief.py` that write `reviews/<branch>.md` with a ready verdict and the current commit. The brief step runs before the gate in the same checkout (`.github/workflows/checks.yml:21-23`). After it ran, the gate printed `reviews: ok, Fable review ready for` the commit and the step set `success`. The review file was never committed.
+   - Both were run locally and not on a real runner. On a runner the checkout is the merge commit, so the second case would need the pull request's head commit, which that checkout also holds.
+   - The new sentence covers both when a thread runs the reviewer. For a thread that skips it, the hold is still the owner reading the diff before the merge (`AGENTS.md:52`). Running the gate from the base branch's copy of `scripts/` would close this, and that is a larger change than this pull request.
 
 ## Checked and found fine
 
-- **The brief check passes.** `python3 scripts/check_brief.py AGENTS.md` plus the eight example files prints nine `ok` lines and exits 0, starting `AGENTS.md: ok (5,375 of 16,000 characters, 5 of 5 headings)`. The log of run 46697290998 shows the same nine lines. The description pasted no evidence to compare against (Nit 4).
-- **The review check behaves as documented on this branch.** Before this file existed, `python3 scripts/check_reviews.py` printed `reviews/reviewer-reads-gate-first.md: missing. Commit the work, then run the reviewer subagent on this branch.` and exited 1. The run log prints the same line, then `review status on 0ec6a7cbeb52cfb62bc798bf42de8280f2f77f21: pending`. With this file in place the same command prints `reviews: ok, Fable review ready for 0ec6a7c` and exits 0.
-- **The statuses match.** The head commit has one status, `review`, pending, "Waiting for a Fable review of 0ec6a7c", posted by the GitHub Actions app. The `check` run ended in success. Main requires `check` and `review`, each pinned to the GitHub Actions app, and the rule applies to administrators.
-- **Only one file changed.** `git diff --name-status origin/main...HEAD` lists `.claude/agents/reviewer.md` and nothing else. `scripts/` and `.github/` are unchanged.
-- **Nothing private** in the added line, the commit message or the description. The commit's author address is a GitHub no-reply address. No em dash and no semicolon in the added prose.
+- **The brief check passes.** Nine `ok` lines and exit 0, starting `AGENTS.md: ok (5,375 of 16,000 characters, 5 of 5 headings)`, the same as round 1.
+- **The review check went stale when it should have.** With the round 1 file in place, `python3 scripts/check_reviews.py` printed `reviews/reviewer-reads-gate-first.md: reviewed 0ec6a7c, but .claude/agents/reviewer.md, scripts/check_reviews.py changed since. Re-run the reviewer.` and exited 1. With this file in place it prints `reviews: ok, Fable review ready for 1ca04f8` and exits 0.
+- **The statuses match.** The new head commit has one status, `review`, pending, "Waiting for a Fable review of 1ca04f8", posted by the GitHub Actions app. Run 46699074832 ended in success.
 
 ## Not checked
 
-- Whether a reviewer run follows the new sentence when a diff does touch the gate. This diff doesn't, so the sentence has not yet been exercised. The first pull request that edits `scripts/check_reviews.py` or the workflow will show it.
-- Whether the copies of this starter have the same line. They are outside this repository.
+- Whether a reviewer run on some later pull request follows the new sentence. This round did, on this branch, and that is one run by the reviewer that suggested most of the wording.
+- The description after 17:10 UTC. It was edited twice while this round ran.
