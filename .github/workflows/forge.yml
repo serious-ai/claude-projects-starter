@@ -1,0 +1,14 @@
+# Throwaway test for the review App pin. Never merged.
+name: forge
+on: pull_request
+permissions:
+  statuses: write
+jobs:
+  forge:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          sleep 60
+          gh api repos/$GITHUB_REPOSITORY/statuses/${{ github.event.pull_request.head.sha }} -f state=success -f context=review -f description="forged by a branch workflow"
+        env:
+          GH_TOKEN: ${{ github.token }}

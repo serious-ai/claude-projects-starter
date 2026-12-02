@@ -58,3 +58,4 @@ Point them to `docs/project-guardrails.md` for what holds in cloud threads and w
 - Ask before creating anything in their accounts. Never create accounts, accept terms or enter passwords for them.
 - No secrets, passwords or API keys in the brief or the repo.
 - No patient health information or client records in the brief. Anthropic's BAA doesn't cover project threads, local or cloud.
+
