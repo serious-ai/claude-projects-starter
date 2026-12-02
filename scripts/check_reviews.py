@@ -39,9 +39,11 @@ problems = []
 read = []
 
 
-def git(*args):
+def git(*args, strip=True):
     r = subprocess.run(["git", "-C", str(root), *args], capture_output=True, text=True)
-    return r.stdout.strip() if r.returncode == 0 else None
+    if r.returncode != 0:
+        return None
+    return r.stdout.strip() if strip else r.stdout
 
 
 def first_lines(path):
@@ -102,7 +104,7 @@ if (root / "reviews").is_dir():
             elif not re.fullmatch(r"[0-9a-f]{40}", reviewed) or git("cat-file", "-e", f"{reviewed}^{{commit}}") is None:
                 problems.append(f"reviews/{branch}.md: needs a 'Reviewed: <full 40-character sha>' line naming a commit on this branch.")
             else:
-                diff = git("diff", "--no-renames", "--name-only", "-z", reviewed, head)
+                diff = git("diff", "--no-renames", "--name-only", "-z", reviewed, head, strip=False)
                 if diff is None:
                     problems.append(f"reviews/{branch}.md: couldn't diff {reviewed[:7]} against {head}. Fetch full history and re-run.")
                     diff = ""
