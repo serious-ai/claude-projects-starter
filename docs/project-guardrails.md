@@ -79,5 +79,5 @@ Swap the grep for your own linter (Vale, a test suite, a script) once it works.
 
 ## 8. Data
 
-- Projects runs on consumer plans (Pro, Max, Ultra). Anthropic's BAA doesn't cover cloud sessions or Remote Control, so keep patient health information and client-identifiable data out of every project thread.
+- Anthropic's BAA doesn't cover cloud sessions or Remote Control, the link a local thread runs through. A local thread runs the work on your computer but still sends what it reads to Anthropic, so keep patient health information and client-identifiable data out of every project thread, local or cloud.
 - Every connector on your Claude account reaches every thread. Switch off the ones a thread shouldn't touch before you start.

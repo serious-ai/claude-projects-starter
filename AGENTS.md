@@ -58,7 +58,7 @@ List what stays with you: sends, merges, money, anything a customer sees.
 These hold on every run. Hooks and local permission rules don't run in cloud threads, even when committed to the repo, so each hard rule is also a GitHub check on every pull request or is set outside Claude (branch protection, connectors switched off, secrets left out).
 
 - Drafts only. No send, post or publish tools, even when a connected account offers them.
-- No patient health information (PHI), client records or client-identifiable data in any cloud thread. Use public data, our own material, or synthetic samples labeled "Sample data."
+- No patient health information (PHI), client records or client-identifiable data in any thread, local or cloud. A local thread still sends what it reads to Anthropic. Use public data, our own material, or synthetic samples labeled "Sample data."
 - Every pull request follows `.github/pull_request_template.md`: what changed, the evidence (commands run and their output), what was deleted, and the decisions waiting on me.
 - A pull request waits until its Fable review says `Verdict: ready` and the review check passes. The thread that did the work never writes its own verdict.
 - No secrets, passwords or API keys in the repo or in a thread's messages.

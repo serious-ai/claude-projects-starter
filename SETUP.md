@@ -44,7 +44,7 @@ Done when the brief is saved (and pushed, with GitHub) and they have the full te
 ## 4. Hand over the last steps
 
 Tell them, in this order:
-1. Open Claude Code (web, desktop or phone app) and choose **Projects** in the left sidebar. If they don't have it yet, join the waitlist at https://claude.com/form/projects and paste the brief into a Claude chat Project or Cowork project until access lands.
+1. Open Claude Code (web, desktop or phone app) and choose **Projects** in the left sidebar. If they don't have it yet, Pro, Max and Ultra users join the waitlist at https://claude.com/form/projects, and Team and Enterprise users ask their workspace Owner to turn Projects on. Until access lands, paste the brief into a Claude chat Project or Cowork project.
 2. Create a project, and pick the repo if they made one.
 3. Paste into Project settings, Memory, Project instructions: the whole brief with no repo. With a repo, a short version is enough: the goal, the guardrails, and "Read AGENTS.md in the repo first."
 4. In Project settings, General, set thread model and effort on purpose.
@@ -57,4 +57,4 @@ Point them to `docs/project-guardrails.md` for what holds in cloud threads and w
 
 - Ask before creating anything in their accounts. Never create accounts, accept terms or enter passwords for them.
 - No secrets, passwords or API keys in the brief or the repo.
-- No patient health information or client records in the brief. Projects runs on consumer plans, and Anthropic's BAA doesn't cover project threads.
+- No patient health information or client records in the brief. Anthropic's BAA doesn't cover project threads, local or cloud.

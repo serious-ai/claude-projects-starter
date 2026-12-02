@@ -32,7 +32,7 @@ Switching a connector off holds every time, which a line in the brief can't prom
 
 ## Keep sensitive data out
 
-Projects runs on consumer plans (Pro, Max and Ultra), which sit under Anthropic's Consumer Terms. Anthropic's business associate agreement (BAA) doesn't cover cloud sessions or Remote Control. Keep patient health information, client records and anything that identifies a client out of a project today. Check the plan, the terms and the BAA scope before any client work goes near it: https://code.claude.com/docs/en/legal-and-compliance
+Projects runs on Pro, Max and Ultra, which sit under Anthropic's Consumer Terms, and on Team and Enterprise, which sit under its Commercial Terms. Anthropic's business associate agreement (BAA) doesn't cover cloud sessions or Remote Control, and organizations set up for HIPAA can't use Projects. A local thread runs the work on your computer but still sends what it reads to Anthropic. Keep patient health information, client records and anything that identifies a client out of every project thread, local or cloud. Check the plan, the terms and the BAA scope before any client work goes near it: https://code.claude.com/docs/en/legal-and-compliance
 
 ## When you outgrow it
 
