@@ -12,6 +12,12 @@ name: review
 # failure email goes out. A review that says changes needed, or any other problem, posts
 # failure and fails the job. Only a clean run posts success.
 #
+# A public repo needs one setting first. Since December 2, 2026 GitHub blocks pull_request_target
+# in public repos unless an Actions policy allows it, and the run then fails at startup with no
+# status. Allow it for this file only (put the repo's owner/name in place of OWNER/REPO):
+#   echo '{"name":"Allow pull_request_target for review.yml","enforcement":"active","conditions":{"workflow_path":{"include":[".github/workflows/review.yml"],"exclude":[]}},"rules":[{"type":"restrict_action_events","parameters":{"allowed_events":["pull_request_target"]}}]}' | gh api -X POST repos/OWNER/REPO/actions/policies --input -
+# That exemption rests on this job never running anything from the pull request's checkout.
+#
 # Who posts it. Without the repo variable REVIEW_APP_CLIENT_ID (a fresh copy of the starter),
 # GitHub Actions posts it, and then a workflow on any pushed branch, a pull request's own
 # included, can post `review` or run a job named `review` too. A GitHub App closes that. In order:
