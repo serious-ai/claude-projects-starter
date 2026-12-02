@@ -5,8 +5,8 @@ name: review
 # the default branch's workflow, so a pull request that edits the gate, the workflow or anything
 # else in scripts/ is still judged by main's version. The pull request's files are only read,
 # never run: its review files, out/ and its git history. A pull request into another branch, or
-# from a fork, gets no status from this job. Retargeting a pull request to main (`edited`) runs
-# it again.
+# from a fork, gets no status from this job. Retargeting a pull request to main runs it again,
+# and other edits to a pull request (title, description) don't.
 #
 # A pending status (no review yet, or one older than the head commit) passes the job, so no
 # failure email goes out. A review that says changes needed, or any other problem, posts
@@ -24,7 +24,8 @@ jobs:
   review-gate:
     if: >-
       github.event.pull_request.head.repo.full_name == github.repository &&
-      github.event.pull_request.base.ref == github.event.repository.default_branch
+      github.event.pull_request.base.ref == github.event.repository.default_branch &&
+      (github.event.action != 'edited' || github.event.changes.base)
     runs-on: ubuntu-latest
     permissions:
       contents: read
