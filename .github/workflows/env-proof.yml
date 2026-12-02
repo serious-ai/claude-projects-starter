@@ -1,0 +1,11 @@
+name: env-proof
+on:
+  pull_request:
+  push:
+    branches: [env-proof]
+jobs:
+  try-the-key:
+    runs-on: ubuntu-latest
+    environment: review-gate
+    steps:
+      - run: echo "admitted to review-gate on $GITHUB_REF"
