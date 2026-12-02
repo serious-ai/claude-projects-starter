@@ -1,73 +1,71 @@
-Verdict: changes needed
-Reviewed: c440b9eb75edf7add183b03753efe17a92805e84
+Verdict: ready
+Reviewed: 606511ada5af4335c22bd2150b6ca93a01d4c9b3
 
-Round 1, December 2, 2026. Reviewed `git diff origin/main...HEAD` (one commit, four files, 22 lines added and 8 removed) and the description of pull request 11.
+Round 2, December 2, 2026. Round 1 reviewed `c440b9e` and said changes needed, with one Important finding and five nits. This round covers what changed since: commit `606511a` (`.github/workflows/review.yml`, `.claude/agents/reviewer.md`, `README.md`, `SETUP.md`, `reviews/README.md`, plus round 1's review file) and the rewritten description of pull request 11. I also read the whole diff against main again for a route to a wrong success.
 
-One Important finding, five nits. The workflow change itself holds on this repo: I found no route in the diff that lets `review` reach success here without a ready review. The Important finding is in what a copy of the starter is told about the App path.
+No Important findings. Round 1's Important finding is closed. Two new nits follow, and four points stay unverified until a run can show them.
 
-## What I read
+## Round 1 findings, one by one
 
-- **The repo, live, December 2, 2026.** The `review-gate` environment exists (created 2026-12-02T22:25:09Z) with custom branch policies on and one policy, `main`, type `branch`. It holds no secrets. The repo has no variables. Main requires `check` and `review`, each pinned to app 15368, and applies to administrators. The head commit has one status, `review`, pending, posted by `github-actions[bot]`.
-- **The action.** `gh api repos/actions/create-github-app-token/git/ref/tags/v3.4.0` returns commit `f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc`, the SHA at `review.yml:78`. It is the release commit of November 18, 2026, signed, and v3.4.0 is the latest release. I read `action.yml`, `main.js`, `lib/main.js` and `lib/post.js` at that commit, and searched the built `dist/main.cjs` the job runs for the same private-key error and installation lookup. Both are in it.
-- **GitHub's docs, from the github/docs source, read December 2, 2026:** "Deployments and environments", "Manage environments", "Control deployments", "Events that trigger workflows", "About protected branches", and the REST description of branch protection. Also the GitHub changelog entry of November 7, 2025, "Actions pull_request_target and environment branch protections changes", in effect since December 8, 2025. I read the changelog through a fetch tool's summary, so I cite it for the date and the direction of the change and rest the argument on the docs pages.
-- **The checks.** `python3 -P scripts/check_brief.py` prints `AGENTS.md: ok (5,440 of 16,000 characters, 5 of 5 headings)`. The pull request's `check` and `review-gate` runs passed.
-
-## Important
-
-1. **A copy is told the environment already keeps other branches out, and it doesn't (`.github/workflows/review.yml:16-17`).** The comment says "That environment lets only main's workflows in, so a pull request's own workflow can't read the key." That is true on this repo because the owner set a `main` branch policy by hand. It is false in every copy. GitHub's "Manage environments" page says a workflow that names a missing environment creates it, with no protection rules and no secrets. The comment is the only setup text for the App path that ships with the template. `README.md:51` and `SETUP.md:36` still describe only the GitHub Actions source, and `reviews/README.md:3` points back to `review.yml`. The pull request description states the step ("A repo that wants the App path restricts that environment to `main`"), and a description doesn't travel with the template.
-
-   What happens: someone copies the starter and the first pull request creates `review-gate` with no restriction. They read the comment, create an App, set `REVIEW_APP_CLIENT_ID`, store `REVIEW_APP_KEY` in the environment and pin `review` to the App. A thread then pushes a branch whose workflow runs on `push`, names `environment: review-gate`, mints a token with the key and posts `review` success on its own head commit. The status comes from the App, so the pin counts it and the pull request merges with no ready review. The owner believes the App path closed that hole. The key also mints tokens for every other repo the App is installed on, so one unrestricted copy exposes the rest.
-
-   To fix: write the restriction as a step that comes before the key, in the comment and wherever setup is told (`README.md:51`, `SETUP.md:36` or a short section they link). Say GitHub creates the environment open, that the owner sets Deployment branches and tags to selected branches with one branch rule for the default branch before storing the key, and that the App needs Commit statuses write and nothing else. `.claude/agents/reviewer.md:9` could also name the new route: a pull request workflow that names `environment: review-gate` or `REVIEW_APP_KEY` is Important. A check would hold better than the sentence. A step ahead of the token step could read the environment through the API and fail when `REVIEW_APP_CLIENT_ID` is set and the branch policy is anything other than the default branch alone. I have not tested which permission the Actions token needs for that read on a private repo.
+- **Important 1, closed.** The comment no longer states the restriction as a fact. `review.yml:17-26` lists the setup in order: restrict the environment, create a statuses-only App, store the key in the environment, then pin. `review.yml:19-20` says GitHub creates the environment unrestricted. `README.md:51` and `SETUP.md:36` point at those steps. A new step at `review.yml:83-94` runs before the token step whenever `REVIEW_APP_CLIENT_ID` is set, and exits 1 unless the environment has custom branch policies on and its rules are exactly one branch rule for the default branch. A copy that stores the key in an open environment now gets a failed run with the reason on every pull request, and no status from the App. `.claude/agents/reviewer.md:9` rates a workflow other than `review.yml` that names `review-gate` or reads `REVIEW_APP_KEY` as Important.
+- **Nit 1, fixed.** `reviews/README.md:3` now says GitHub Actions or the repo's review App.
+- **Nit 2, not taken.** The deployment records stay. The reason given is fair: `deployment: false` has not been run here, and an invalid key in main's workflow would stop every pull request.
+- **Nit 3, fixed.** `review.yml:48` and `review.yml:53` pin `actions/checkout` to `11d5960a326750d5838078e36cf38b85af677262`. The API shows the `v4` tag and `v4.4.0` both point at that commit, and it is signed.
+- **Nit 4, left open.** Still untested on a private repo on GitHub Free. Not repeated below.
+- **Nit 5, fixed.** The description's Evidence section gives the two commands and their result, says the environment already exists here, and says the first pull request after the merge is the first live run of the `environment:` line. The owner's three decisions are numbered with a recommendation each.
 
 ## Nits
 
-1. **`reviews/README.md:3` now says two things.** The new sentence says a repo with a review App requires `review` from the App. Three sentences later the paragraph still says "The status holds a merge only when branch protection on main requires `review` from GitHub Actions."
-2. **`review.yml:34` adds a deployment record on every run.** GitHub's docs say a job that references an environment creates a deployment object and deployment statuses, and that the environment is displayed on the repo's main page. Every opened, pushed or reopened pull request will add one, here and in every copy. It should land on main's latest commit, since that is the job's `GITHUB_SHA`. That part is reasoned. "Control deployments" documents `environment: {name: review-gate, deployment: false}`, which skips the record and keeps secrets and branch policies. I have not run it.
-3. **`review.yml:40` and `review.yml:45` use `actions/checkout@v4`, a tag that can move, in the job that now holds the key.** The new action is pinned to a commit and these two are not. An earlier step that turned hostile could change `GITHUB_PATH` or `GITHUB_ENV` and catch the key or the token in the later steps. `permission-statuses: write` at `review.yml:82` narrows the token, and the key itself can mint a token with everything the App is granted on every repo it is installed on.
-4. **"Nothing changes" without the variable is untested on a private repo on GitHub Free, which is the copy `README.md:46` and `SETUP.md:33` create.** "Manage environments" says Free accounts can configure environments only for public repositories, and that on a repo turned from public to private the configured rules and secrets are ignored. Neither page says what a job that names an environment does there. I expect it runs. Until a run on such a copy shows it, the description's claim is unverified.
-5. **The description's Evidence section has no command or output, and it leaves out two facts.** `.github/pull_request_template.md` asks for commands and their output. The section doesn't say the `review-gate` environment and its `main` policy already exist on this repo, set outside the pull request. "Decisions for the owner: None" sits beside "Creating the App and storing its key are the owner's steps", and the brief keeps account creation with the owner (`AGENTS.md:53`). Those steps, and the switch of the pin from 15368 to the App, belong in the list as numbered decisions.
+1. **`.claude/agents/reviewer.md:9` has a doubled ending.** The last sentence now reads "So is a change anywhere in the diff that lets the `review` status reach success, or an output count as reviewed, without a ready review of the work as it stands is Important." Either the opening "So is" or the closing "is Important" should go.
+2. **Nothing says to replace a key that was stored while the environment was open (`review.yml:92`, `review.yml:18-20`).** The check stops main's job from using the key. It can't stop a branch's workflow from reading the key in the time between the owner storing it and the first failed run. Restricting the environment afterwards leaves a copied key valid. The failure message, or step 1 of the header, could say to generate a new key in that case.
 
 ## What I was asked to judge
 
-**Does the `main` branch policy admit this job and refuse every other ref? Reasoned from GitHub's docs. Not run.**
+**Is `actions: read` the right permission for the two reads? Verified in GitHub's docs data. Not run on a private repo.**
 
-"Deployments and environments" says a selected-branches rule is matched against the workflow run's `GITHUB_REF`, and gives `refs/pull/*/merge` as the rule that would let `pull_request` runs in. "Events that trigger workflows" lists `GITHUB_REF` for `pull_request_target` as the default branch, and for each other trigger as below. The changelog entry describes the same behavior for environment rules.
+The step calls `GET /repos/{owner}/{repo}/environments/{environment_name}` and `GET .../deployment-branch-policies`. GitHub's own permission tables in the github/docs source (`src/github-apps/data/fpt-2022-11-28/server-to-server-permissions.json` and `fine-grained-pat-permissions.json`, read December 2, 2026) list both endpoints under the repository permission "Actions" with read access and no additional permission. The Actions token is an installation token, so the server-to-server table is the one that applies. This repo is public, where I expect the reads to work with any token (reasoned), so no run here can show the private case. The step has not run under an Actions token anywhere, since the variable is unset. If the tables were wrong, the reads would fail on a private repo, the step would exit non-zero, and nothing would be posted.
 
-| Trigger | Whose workflow file | `GITHUB_REF` | Passes a `main` branch rule |
+**Can the check be fooled? I found no way to make it pass on an environment that admits another ref.**
+
+- **Run by hand against this repo, with my own login:** the two commands return `true` and `branch:main`, and the comparison passes. This matches the description. It shows the response and the comparison, not what the Actions token may read.
+- **Shapes that must be refused.** I ran the step's two jq filters on sample JSON of each shape. The samples are mine, not API responses, and the first two rows are refused on the `custom` value alone, whatever `rules` holds.
+
+| Environment state | `custom` | `rules` | Result |
 | --- | --- | --- | --- |
-| `pull_request_target` | default branch | default branch | yes |
-| `pull_request`, `pull_request_review`, `pull_request_review_comment` | the pull request's | `refs/pull/N/merge` | no |
-| `pull_request` closed by a merge | the branch merged into | that branch | only after a merge into main, which the gate already held |
-| `push`, `create` | the pushed branch's | the pushed or created ref | only main, and protection stops a push there |
-| `workflow_dispatch` | the dispatched ref's | the branch or tag dispatched | only main |
-| `merge_group` | the merge group's | the merge group's ref | no, and no merge queue is on |
-| `deployment`, `deployment_status` | the deployed commit's | the branch or tag deployed, empty for a bare SHA | only for main's own commit. The empty case is not covered by the docs |
-| a tag named `main` | the tag's | `refs/tags/main` | no, the policy here is type `branch` (read from the API) |
-| `schedule`, `workflow_run`, `issue_comment` and the other default-branch events | default branch | default branch | yes, and they run only main's files |
+| no restriction (policy is null) | `null` | not fetched | refused |
+| protected branches only | `false` | not fetched | refused |
+| selected branches, no rules | `true` | empty | refused |
+| `main` plus `*` | `true` | `branch:main,branch:*` | refused |
+| a tag rule named `main` | `true` | `tag:main` | refused |
+| a rule with no type | `true` | `:main` | refused |
+| a branch rule named `main,branch:x` | `true` | `branch:main,branch:x` | refused |
+| more than 30 rules | `true` | the first page of 30 | refused (reasoned, not run) |
 
-No row lets a file written on a branch be judged as `main`. The job's `if` at `review.yml:29-32` already limits it to pull requests into the default branch.
+- **A failed read.** I take the step's shell to be bash with exit-on-error, GitHub's default for a `run` step, which I did not confirm in the docs this round. Under it a failed command substitution in an assignment ends the script (`bash -e -c 'x=$(false); echo reached'` prints nothing and exits 1). Without it, the empty value still fails the comparison.
+- **Who can change what it reads.** The environment's settings need admin access, and the Actions token has no permission that writes them. `MAIN` comes from the event's repository data, which a pull request can't set.
+- **What the check does not see.** It reads the environment's branch policy. It does not read where the key is stored. A key saved as a repo or organization secret named `REVIEW_APP_KEY` would pass the check and be readable from any branch. `review.yml:23-24` says never to store it as a repo secret, and I know of no read the Actions token could make to check that. The check also runs only in main's job, so it reports an open environment and does not close one (nit 2).
 
-This can't be run before the merge. `pull_request_target` uses main's copy of `review.yml`, and main's copy has no `environment:` line yet, so run 46984915670 on this pull request did not touch the environment. The first pull request after the merge is the first live test. If GitHub refused the job, no pull request would get a `review` status and none could merge while protection applies to administrators. The way out would be a settings change (the environment's branch policy), since a fix could not merge either.
+**Does anything still fail open? Not that I found.**
 
-**Fallback and fail-closed. Read in the action's source and matched in its built bundle. The workflow's behavior around it is reasoned, since no run has used the App path.**
+- **Variable set, check fails.** The step exits 1, the token and post steps are skipped, and no status is posted from either source.
+- **Variable set, check passes, token step fails** (missing key, App not installed, App lacks the permission). Unchanged from round 1: the job ends before the post step.
+- **The Actions token posts** only when `steps.app.outputs.token` is empty, which is only when the variable is empty (`review.yml:97`, `review.yml:105`).
+- **Between storing the key and switching the pin.** The App posts, main still requires app 15368, and nothing merges. A forged Actions status counts in that window as it does today, and the description keeps the pin on GitHub Actions until the test pull request passes.
+- **Wrong success.** `scripts/check_reviews.py` still changes only in its docstring. The new step sits after the script and reads nothing from the pull request.
+- **The workflow file parses.** Loaded as YAML, the job has the three permissions, the environment, and six steps with the two `if` conditions on the right steps. I had no workflow linter to run.
 
-- **Variable set, secret missing.** `main.js` at the pinned commit throws on an empty `private-key` input and fails the step. The post step has no `if`, so it is skipped and no status is posted.
-- **App not installed on the repo.** `lib/main.js` asks `GET /repos/{owner}/{repo}/installation`. A 404 is not retried (only 5xx and network errors are), the step fails and no status is posted. The same holds when the App lacks Commit statuses write.
-- **When the Actions token is used.** `steps.app.outputs.token` is empty only when the step was skipped, which is only when the variable is empty (`review.yml:77`, `review.yml:85`). A failed token step ends the job before the post step.
-- **Variable removed after protection is pinned to the App.** GitHub Actions posts, the pin ignores it, and nothing merges. Closed.
-- **Between setting the variable and switching the pin.** The App posts, main still requires 15368, and nothing merges until the pin moves. A forged Actions status counts during that window exactly as it does today.
-- **Wrong success.** `scripts/check_reviews.py` changes only in its docstring (`check_reviews.py:19-21`). State is still set by the script's exit code, and the App token is minted after the script has run.
+**Still unverified.** The first three carry over from round 1 and the fourth is new. None can be run before the merge or before the App exists, and the description says so for the first two.
 
-**The action and the key.** The action is GitHub's own (`actions/`), pinned by commit, and the commit is the v3.4.0 tag. The token is limited to this repo (no `owner` or `repositories` input) and to commit statuses, and the action's post step revokes it. Nit 3 covers the rest of the job.
+- That GitHub lets a `pull_request_target` job into an environment restricted to `main`. GitHub's docs say the rule is matched against the run's ref and that this trigger's ref is the default branch. The first pull request after the merge is the first live run. If the job were refused, nothing could merge and the fix would be an environment settings change.
+- That a commit status from the App satisfies a pin to the App's id, and that one from GitHub Actions is then turned away.
+- That a private repo on GitHub Free runs a job that names an environment.
+- That the new check step passes under the Actions token. It first runs when the variable is set. If it refused a correctly restricted environment, unsetting the variable (a settings change) would return the job to the GitHub Actions path.
 
-**`environment:` in a fresh copy.** GitHub creates the environment on first use with no rules and no secrets, per "Manage environments". With no key in it nothing can be read. The harm is the open environment being trusted later (Important 1), the deployment records (nit 2) and the untested Free private case (nit 4).
+**Docs and description.** `review.yml:15-28`, `README.md:51`, `SETUP.md:36` and `reviews/README.md:3` match the workflow. The description's new claims (the check, `actions: read`, the pinned checkout, the reviewer rule, the hand-run query result) match what I read and ran.
 
-**Does an App's commit status satisfy an `app_id` pin? Reasoned, unverified.** The REST description of `checks[].app_id` calls it the App that must provide the check, with -1 allowing any app to set the status. "About protected branches" says that once a source App is selected, a status set by any other person or integration doesn't allow the merge. On this repo the Actions token's commit status is accepted under the 15368 pin, so a commit status from the pinned App counts. That a status from another source is turned away rests on the docs alone, and no earlier review in `reviews/` records a turned-away status. No status from the new App exists to test, since the App doesn't exist. The description's plan (a ready review, a forged Actions success, and a pull request workflow that asks for `review-gate`) is the right test, and the protection switch should wait for it.
+**Privacy.** The new commit, its message and the description name no private repo, client, local path or personal email. The author and committer match main's history. The pull request has no comments.
 
-**Docs and description.** `review.yml:15-21`, `check_reviews.py:19-21` and `.claude/agents/reviewer.md:9` match the workflow, apart from Important 1 and nit 1. The description's claims about the pin, the token's scope, the unset variable and the pending status all match what I read.
-
-**Privacy.** The diff, the commit message and the description name no private repo, client, local path or personal email. The commit's author and committer use the same GitHub noreply address and name as main's history. The pull request has no comments. The other repos that received the environment are not named anywhere.
+**Live, read only.** The head commit's `review` status is `failure`, posted by GitHub Actions from round 1's "changes needed", which is what main's gate should say until this file is committed. The `check` run passed. `python3 -P scripts/check_brief.py` prints `AGENTS.md: ok (5,440 of 16,000 characters, 5 of 5 headings)`.
 
 ## The check on this branch
 
@@ -75,7 +73,7 @@ Run after this file was written, before it was committed:
 
 ```
 $ python3 -P scripts/check_reviews.py
-reviews/review-from-app.md: not 'Verdict: ready'. Fix the Important findings and re-run the reviewer.
+reviews: ok, Fable review ready for 606511a
 $ echo $?
-1
+0
 ```
