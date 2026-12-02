@@ -12,9 +12,13 @@ name: review
 # failure email goes out. A review that says changes needed, or any other problem, posts
 # failure and fails the job. Only a clean run posts success.
 #
-# What this can't stop: a workflow on any pushed branch, a pull request's own included, can post
-# a `review` status or run a job named `review`, since all of them come from GitHub Actions like
-# this job. The reviewer reads every change under .github/ first for that reason.
+# Who posts it: with the repo variable REVIEW_APP_CLIENT_ID set, a GitHub App posts the status,
+# using the key in the `review-gate` environment's REVIEW_APP_KEY secret. That environment lets
+# only main's workflows in, so a pull request's own workflow can't read the key, and branch
+# protection that requires `review` from that App ignores any status GitHub Actions posts.
+# Without the variable (a fresh copy of the starter), GitHub Actions posts it, and then a workflow
+# on any pushed branch, a pull request's own included, can post `review` or run a job named
+# `review` too. The reviewer reads every change under .github/ first for that reason.
 
 on:
   pull_request_target:
@@ -27,6 +31,7 @@ jobs:
       github.event.pull_request.base.ref == github.event.repository.default_branch &&
       (github.event.action != 'edited' || github.event.changes.base)
     runs-on: ubuntu-latest
+    environment: review-gate
     permissions:
       contents: read
       statuses: write
@@ -67,9 +72,17 @@ jobs:
           fi
           echo "state=$state" >> "$GITHUB_OUTPUT"
           printf 'desc=%s\n' "$(printf '%s' "$desc" | tr -d '\r\n')" >> "$GITHUB_OUTPUT"
+      - name: The review App's token, when the repo has one
+        id: app
+        if: vars.REVIEW_APP_CLIENT_ID != ''
+        uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
+        with:
+          client-id: ${{ vars.REVIEW_APP_CLIENT_ID }}
+          private-key: ${{ secrets.REVIEW_APP_KEY }}
+          permission-statuses: write
       - name: Post the review status
         env:
-          GH_TOKEN: ${{ github.token }}
+          GH_TOKEN: ${{ steps.app.outputs.token || github.token }}
           SHA: ${{ github.event.pull_request.head.sha }}
           STATE: ${{ steps.gate.outputs.state }}
           DESC: ${{ steps.gate.outputs.desc }}

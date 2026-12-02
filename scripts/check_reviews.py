@@ -16,8 +16,9 @@ in two shapes, each on only when its folder exists:
 
 In GitHub, .github/workflows/review.yml runs main's copy of this script against the pull
 request's files (REVIEW_ROOT), so a pull request that edits this script, the workflow or
-anything else in scripts/ is still judged by main's version. A workflow on any pushed branch
-can still post the `review` status itself, so a reviewer reads any change under .github/ first.
+anything else in scripts/ is still judged by main's version. Unless branch protection requires
+`review` from the repo's review App (see review.yml), a workflow on any pushed branch can still
+post the `review` status itself, so a reviewer reads any change under .github/ first.
 
 On success it prints one line starting "reviews: ok, " that says what was read. The workflow
 posts that line as the `review` status.
