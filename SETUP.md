@@ -46,12 +46,13 @@ Done when the brief is saved (and pushed, with GitHub) and they have the full te
 Tell them, in this order:
 1. Open Claude Code (web, desktop or phone app) and choose **Projects** in the left sidebar. If they don't have it yet, Pro, Max and Ultra users join the waitlist at https://claude.com/form/projects, and Team and Enterprise users ask their workspace Owner to turn Projects on. Until access lands, paste the brief into a Claude chat Project or Cowork project.
 2. Create a project, and pick the repo if they made one.
-3. Paste into Project settings, Memory, Project instructions: the whole brief with no repo. With a repo, a short version is enough: the goal, the guardrails, and "Read AGENTS.md in the repo first."
-4. In Project settings, General, set thread model and effort on purpose.
-5. Send this first message: "Propose the threads you'd start for this goal and wait for my go-ahead. At most two at a time. Only post when something finishes or is blocked."
-6. Give it one small real task first (about 20 minutes of work), then read what it assumed before sending more.
+3. Give the project its own cloud environment. At claude.ai/code, open the new-session screen outside the project, before sending any message. Open the environment selector, the first control in the row under the message box, and choose **New environment** at the bottom of the menu. Name it after the project and give it only this project's environment variables and setup script. Network access starts at Limited: choose Full if they don't yet know which sites threads will call, and tighten it later. Then press **Add environment**. Add any network secrets by editing the saved environment. Then in Project settings, Environment, set **Cloud environment** to it. Never reuse another project's environment, because its keys, setup script and network access reach every thread that runs in it. Until this is set, cloud threads run in a default environment.
+4. Paste into Project settings, Memory, Project instructions: the whole brief with no repo. With a repo, a short version is enough: the goal, the guardrails, and "Read AGENTS.md in the repo first."
+5. In Project settings, General, set thread model and effort on purpose.
+6. Send this first message: "Propose the threads you'd start for this goal and wait for my go-ahead. At most two at a time. Only post when something finishes or is blocked."
+7. Give it one small real task first (about 20 minutes of work), then read what it assumed before sending more.
 
-Point them to `docs/project-guardrails.md` for what holds in cloud threads and what doesn't. Done when they've seen all six steps and know which ones are their clicks.
+Point them to `docs/project-guardrails.md` for what holds in cloud threads and what doesn't. Done when they've seen all seven steps and know which ones are their clicks.
 
 ## Rules for you
 

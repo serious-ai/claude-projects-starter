@@ -64,7 +64,8 @@ Swap the grep for your own linter (Vale, a test suite, a script) once it works.
 ## 6. Settings, with what to expect
 
 - **Models and effort.** Set thread model and effort on purpose. The coordinator may show a model picker only, so pick its model and move on.
-- **Network.** Limited allows a default list plus domains you add. Full allows everything. If threads must read ordinary websites, Limited will stall them, so move the "public data only" rule into the instructions and choose Full on purpose.
+- **Cloud environment.** One per project, named after the project, picked in Project settings, Environment. Its environment variables, network secrets and setup script reach every thread that runs in it, so an environment shared between projects hands one project's keys and access to the other. Until you pick one, cloud threads use a default environment. To check, ask a cloud thread started after the change which environment it runs in (a thread already running keeps the old one): Default, or another project's name, means the setting was missed.
+- **Network.** A new environment starts at Limited. Limited allows a default list plus domains you add. Full allows everything. If threads must read ordinary websites, Limited will stall them, so move the "public data only" rule into the instructions and choose Full on purpose.
 - **Thread cap.** A cap you write ("at most two at a time") is a preference Claude saves, not an enforced limit. The only hard limit is 500 new threads a day per account. Watch Project settings, Usage, for the first few days.
 - **Setup script.** A cloud environment can run a setup script before each thread starts (install tools, write a user-level `CLAUDE.md`). Use it in place of SessionStart hooks.
 - **Hardware.** Cloud threads use none of your computer's memory beyond the window showing them. Each local agent uses roughly 0.3 to 0.8 GB.

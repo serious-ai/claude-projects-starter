@@ -12,6 +12,7 @@ Added November 23, 2026, after we started briefing every new project from this k
 
 - [The page, doc or folder] is the source of truth for each project. Log every change and every result there.
 - Anything that drafts what a person will receive runs as a thread on your own computer, where your hooks and checks run. Research on public data can run in the cloud.
+- Every project gets its own cloud environment, named after the project, holding only that project's environment variables, network secrets and setup script. Never point two projects at one environment: everything in it reaches every thread that runs there. A new environment starts at Limited network access. Choose Full on purpose while you don't yet know which sites threads will call, and tighten it to Limited plus named domains once you do. (Added December 2, 2026, after one shared environment carried a project's keys and setup script into unrelated projects.)
 
 ## How a thread checks its own work
 
