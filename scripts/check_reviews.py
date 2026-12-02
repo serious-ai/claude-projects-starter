@@ -29,7 +29,8 @@ import subprocess
 import sys
 from pathlib import Path
 
-root = Path(os.environ.get("REVIEW_ROOT") or Path(__file__).resolve().parent.parent).resolve()
+gate = Path(__file__).resolve().parent.parent
+root = Path(os.environ.get("REVIEW_ROOT") or gate).resolve()
 problems = []
 read = []
 
@@ -59,7 +60,12 @@ if out.is_dir():
 in_ci = bool(os.environ.get("GITHUB_ACTIONS"))
 pull_request = in_ci and os.environ.get("GITHUB_EVENT_NAME") in ("pull_request", "pull_request_target")
 base = os.environ.get("GITHUB_BASE_REF", "")
-if pull_request and not (root / "reviews").is_dir() and base and git("cat-file", "-e", f"origin/{base}:reviews") is not None:
+if root != gate:
+    # Main's copy judging a pull request's checkout: main itself is the base.
+    base_has_reviews = (gate / "reviews").is_dir()
+else:
+    base_has_reviews = bool(base) and git("cat-file", "-e", f"refs/remotes/origin/{base}:reviews") is not None
+if pull_request and not (root / "reviews").is_dir() and base_has_reviews:
     problems.append(f"reviews/ is gone on this pull request, but {base} has it. Restore the folder, since it turns the review check on.")
 
 if (root / "reviews").is_dir():

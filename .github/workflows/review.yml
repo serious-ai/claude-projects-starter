@@ -1,26 +1,30 @@
 name: review
 
-# Posts the `review` commit status on every pull request from a branch in this repo, using
-# main's copy of this file and of scripts/check_reviews.py. pull_request_target always runs the
-# base branch's workflow, so a pull request that edits the gate, the workflow or anything else
-# in scripts/ is still judged by main's version. The pull request's files are only read, never
-# run: its review files, out/ and its git history. A fork's pull request gets no status, so it
-# can't merge while main requires `review`.
+# Posts the `review` commit status on every pull request into main from a branch in this repo,
+# using main's copy of this file and of scripts/check_reviews.py. pull_request_target always runs
+# the default branch's workflow, so a pull request that edits the gate, the workflow or anything
+# else in scripts/ is still judged by main's version. The pull request's files are only read,
+# never run: its review files, out/ and its git history. A pull request into another branch, or
+# from a fork, gets no status from this job. Retargeting a pull request to main (`edited`) runs
+# it again.
 #
 # A pending status (no review yet, or one older than the head commit) passes the job, so no
 # failure email goes out. A review that says changes needed, or any other problem, posts
 # failure and fails the job. Only a clean run posts success.
 #
-# What this can't stop: a pull request's own workflow can still ask for statuses: write and post
-# `review` itself, since both come from GitHub Actions. The reviewer reads every change under
-# .github/ first for that reason.
+# What this can't stop: a workflow on any pushed branch, a pull request's own included, can post
+# a `review` status or run a job named `review`, since all of them come from GitHub Actions like
+# this job. The reviewer reads every change under .github/ first for that reason.
 
 on:
   pull_request_target:
+    types: [opened, synchronize, reopened, edited]
 
 jobs:
   review-gate:
-    if: github.event.pull_request.head.repo.full_name == github.repository
+    if: >-
+      github.event.pull_request.head.repo.full_name == github.repository &&
+      github.event.pull_request.base.ref == github.event.repository.default_branch
     runs-on: ubuntu-latest
     permissions:
       contents: read
@@ -48,7 +52,10 @@ jobs:
           out=$(python3 -I gate/scripts/check_reviews.py)
           code=$?
           set -e
-          echo "$out"
+          stop=$(openssl rand -hex 16)
+          echo "::stop-commands::$stop"
+          printf '%s\n' "$out"
+          echo "::$stop::"
           if [ "$code" -eq 0 ]; then
             state=success; desc=$(printf '%s\n' "$out" | tail -n 1 | cut -c1-140)
           elif [ -n "$out" ] && ! printf '%s\n' "$out" | grep -qvE ': (missing|no review)\. |, but .* changed since\. Re-run the reviewer\.$'; then
