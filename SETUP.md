@@ -8,7 +8,7 @@ Ask each question on its own and wait for the answer. Offer the closest file in 
 
 1. **What's the goal?** An outcome for the next quarter, who benefits, and how they'd know it's working. If they give a task ("research clinics"), ask what that task is for.
 2. **When a worker hits something it doesn't have, what should it do?** Ask this one early, because people skip it. The default answer: stop, post the exact file, site or decision it needs, and keep working on what isn't blocked.
-3. **Where does the work happen?** Which folders, files or repos, and what one worker owns. Which parts need their own computer (private files, anything that sends), and which can run in the cloud.
+3. **Where does the work happen?** Which folders, files or repos, and what one worker owns. Which parts need their own computer (files that live only on their computer, anything that sends), and which can run in the cloud.
 4. **How should a worker check its own work?** The exact checks, and the evidence it pastes back.
 5. **What stays with you?** Sends, merges, money, accounts, anything a customer sees.
 6. **GitHub or no GitHub?** If they don't know, explain in one line: GitHub is a free place to keep the brief and the work, where every change is recorded, reviewed and undoable. Either path works.

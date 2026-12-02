@@ -5,7 +5,7 @@ What we learned running a real project (a lead engine for Texas medical groups) 
 ## 1. Decide where each thread runs, and write it down
 
 - A thread can run in the cloud (on Anthropic's computers, laptop closed) or on your own computer through Remote Control (desktop app open, machine awake). A project can be all cloud, all local, or a mix.
-- Cloud is the default for public data and volume work. Local is for anything private, anything a person will receive, and anything whose safety check is a hook.
+- Cloud is the default for public data and volume work. Local is for files that live only on your computer, anything a person will receive, and anything whose safety check is a hook.
 - Name each thread's home and the reason in `AGENTS.md`, under "Where the work happens."
 
 ## 2. Know what a thread loads
