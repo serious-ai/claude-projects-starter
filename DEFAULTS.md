@@ -30,6 +30,6 @@ Added November 23, 2026, after we started briefing every new project from this k
 
 ## Guardrails
 
-- No patient health information or client records in any cloud thread.
+- No patient health information or client records in any thread, local or cloud. A local thread still sends what it reads to Anthropic.
 - A rule that has to hold every time (a banned word, a format, a file location) becomes a check, not another line of instructions.
 - Your routine list is only for what needs you. Threads never schedule a reminder or routine for their own follow-ups (CI, a review, a merge date, a check-in). They track those with pull request notifications, thread messages and a dated note in project memory. A routine you ask for ends its run silently unless something needs you.

@@ -16,7 +16,7 @@ Claude asks you the five questions one at a time, writes your brief, makes a pri
 
 Projects is a feature of Claude Code (web, desktop and phone apps, left sidebar) where you talk to one main conversation, the coordinator, and give it a goal. The coordinator starts workers, called threads, for each piece of the work, runs them side by side, and tells you what's ready for your review. Every thread starts from the same project instructions, up to 16,000 characters, and that is what `AGENTS.md` in this repo holds.
 
-The Projects folders in the Claude chat app (a set of files plus custom instructions) are a separate, older feature. Projects is in beta on the Pro, Max and Ultra plans, with a waitlist at https://claude.com/form/projects.
+The Projects folders in the Claude chat app (a set of files plus custom instructions) are a separate, older feature. Projects is in public beta on the Pro, Max, Ultra, Team and Enterprise plans. Pro, Max and Ultra users without it join the waitlist at https://claude.com/form/projects. Team organizations get it on by default from December 9, 2026, and on Enterprise an Owner turns it on. Organizations set up for HIPAA, zero data retention or customer-managed keys can't use it.
 
 ## Is it a project?
 

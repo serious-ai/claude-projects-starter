@@ -8,7 +8,7 @@ Ask each question on its own and wait for the answer. Offer the closest file in 
 
 1. **What's the goal?** An outcome for the next quarter, who benefits, and how they'd know it's working. If they give a task ("research clinics"), ask what that task is for.
 2. **When a worker hits something it doesn't have, what should it do?** Ask this one early, because people skip it. The default answer: stop, post the exact file, site or decision it needs, and keep working on what isn't blocked.
-3. **Where does the work happen?** Which folders, files or repos, and what one worker owns. Which parts need their own computer (private files, anything that sends), and which can run in the cloud.
+3. **Where does the work happen?** Which folders, files or repos, and what one worker owns. Which parts need their own computer (files that live only on their computer, anything that sends), and which can run in the cloud.
 4. **How should a worker check its own work?** The exact checks, and the evidence it pastes back.
 5. **What stays with you?** Sends, merges, money, accounts, anything a customer sees.
 6. **GitHub or no GitHub?** If they don't know, explain in one line: GitHub is a free place to keep the brief and the work, where every change is recorded, reviewed and undoable. Either path works.
@@ -44,7 +44,7 @@ Done when the brief is saved (and pushed, with GitHub) and they have the full te
 ## 4. Hand over the last steps
 
 Tell them, in this order:
-1. Open Claude Code (web, desktop or phone app) and choose **Projects** in the left sidebar. If they don't have it yet, join the waitlist at https://claude.com/form/projects and paste the brief into a Claude chat Project or Cowork project until access lands.
+1. Open Claude Code (web, desktop or phone app) and choose **Projects** in the left sidebar. If they don't have it yet, Pro, Max and Ultra users join the waitlist at https://claude.com/form/projects, and Team and Enterprise users ask their workspace Owner to turn Projects on. Until access lands, paste the brief into a Claude chat Project or Cowork project.
 2. Create a project, and pick the repo if they made one.
 3. Paste into Project settings, Memory, Project instructions: the whole brief with no repo. With a repo, a short version is enough: the goal, the guardrails, and "Read AGENTS.md in the repo first."
 4. In Project settings, General, set thread model and effort on purpose.
@@ -57,4 +57,4 @@ Point them to `docs/project-guardrails.md` for what holds in cloud threads and w
 
 - Ask before creating anything in their accounts. Never create accounts, accept terms or enter passwords for them.
 - No secrets, passwords or API keys in the brief or the repo.
-- No patient health information or client records in the brief. Projects runs on consumer plans, and Anthropic's BAA doesn't cover project threads.
+- No patient health information or client records in the brief. Anthropic's BAA doesn't cover project threads, local or cloud.

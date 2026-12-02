@@ -40,6 +40,6 @@ Example brief for an agency or consultancy reaching back out to past clients.
 ## Guardrails
 
 - Drafts only. No email or CRM send tools, even when a connector offers them.
-- No client-confidential material from past projects (reports, contracts, internal numbers) in any cloud thread. Public sources and our own case notes only.
+- No client-confidential material from past projects (reports, contracts, internal numbers) in any thread, local or cloud. Public sources and our own case notes only.
 - Personal life stays out, even when it's public.
 - Every pull request shows what changed, the evidence, what was deleted, and the decisions waiting on the owner.
