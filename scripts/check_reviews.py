@@ -21,7 +21,7 @@ catches that, so a reviewer reads any change to them first.
 On success it prints one line starting "reviews: ok, " that says what was read. The workflow
 posts that line as the `review` status.
 
-Run: python3 scripts/check_reviews.py
+Run: python3 scripts/check_reviews.py (REVIEW_ROOT=<folder> checks another checkout with this copy)
 """
 import os
 import re
@@ -29,7 +29,7 @@ import subprocess
 import sys
 from pathlib import Path
 
-root = Path(__file__).resolve().parent.parent
+root = Path(os.environ.get("REVIEW_ROOT") or Path(__file__).resolve().parent.parent).resolve()
 problems = []
 read = []
 
@@ -40,6 +40,8 @@ def git(*args):
 
 
 def first_lines(path):
+    if not path.resolve().is_relative_to(root):
+        return ["(points outside the repository)"]
     return path.read_text(encoding="utf-8").splitlines()
 
 
@@ -55,7 +57,7 @@ if out.is_dir():
     read.append(f"{len(outputs)} out/ file(s) with a ready review")
 
 in_ci = bool(os.environ.get("GITHUB_ACTIONS"))
-pull_request = in_ci and os.environ.get("GITHUB_EVENT_NAME") == "pull_request"
+pull_request = in_ci and os.environ.get("GITHUB_EVENT_NAME") in ("pull_request", "pull_request_target")
 base = os.environ.get("GITHUB_BASE_REF", "")
 if pull_request and not (root / "reviews").is_dir() and base and git("cat-file", "-e", f"origin/{base}:reviews") is not None:
     problems.append(f"reviews/ is gone on this pull request, but {base} has it. Restore the folder, since it turns the review check on.")
