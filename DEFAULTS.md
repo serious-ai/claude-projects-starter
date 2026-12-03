@@ -17,7 +17,7 @@ Added November 23, 2026, after we started briefing every new project from this k
 ## How a thread checks its own work
 
 - Every claim traces to a source, a URL and the date read, on the same line.
-- A repo the project creates or changes runs its tests in a GitHub check on every pull request, and a pull request merges once that check passes. Hooks don't run in cloud threads, and a GitHub check runs wherever the thread ran.
+- A repo the project creates or changes runs its tests in a GitHub check on every pull request, and a pull request merges once that check passes. Your personal CLAUDE.md stays on your computer and never reaches a cloud thread, and a GitHub check runs wherever the thread ran.
 
 ## When something is missing
 
@@ -33,4 +33,5 @@ Added November 23, 2026, after we started briefing every new project from this k
 
 - No patient health information or client records in any thread, local or cloud. A local thread still sends what it reads to Anthropic.
 - A rule that has to hold every time (a banned word, a format, a file location) becomes a check, not another line of instructions.
+- Anything a client or you will read opens with one screen of plain bullets (what it means, what to do, who each person is), then the detail and sources. It's built on your brand kit, never a tool's default styles. Keep the rule in a plugin, where every project gets it. (Added December 3, 2026, after a project shipped a client document in default Word styles.)
 - Your routine list is only for what needs you. Threads never schedule a reminder or routine for their own follow-ups (CI, a review, a merge date, a check-in). They track those with pull request notifications, thread messages and a dated note in project memory. A routine you ask for ends its run silently unless something needs you.
