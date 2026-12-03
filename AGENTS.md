@@ -31,7 +31,7 @@ List the exact checks, and the evidence each thread pastes back. You're several 
 
 - Before calling anything done, [run `python3 scripts/check_brief.py` and any tests in the repo] and paste the command and its output into the pull request.
 - Every number, claim or quote carries its source (file name and section, or a URL and the date read) in the same line.
-- Before calling work done, the thread commits it and runs the `reviewer` subagent (`.claude/agents/reviewer.md`, Fable at high effort) on its branch. It fixes every Important finding and re-runs the reviewer until `reviews/<branch>.md` starts `Verdict: ready`, then pastes the output of `python3 scripts/check_reviews.py` into the pull request. The same check runs on every pull request, so no separate reviewer thread is needed.
+- Before calling work done, the thread commits it and runs the `reviewer` subagent (`.claude/agents/reviewer.md`, Fable at high effort) on its branch. It fixes every Important finding and re-runs the reviewer until `reviews/<branch>.md` starts `Verdict: ready`, then pastes the output of `python3 scripts/check_reviews.py` into the pull request. The same check runs on every pull request into main, so no separate reviewer thread is needed.
 - Findings are Important (blocks the merge), Nit (minor, never blocks) or Pre-existing (a real problem this change didn't introduce).
 - After three review-and-fix rounds, the reviewer stops and asks me instead of starting a fourth.
 - A claim with no pasted evidence counts as unchecked.
