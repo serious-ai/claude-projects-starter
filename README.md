@@ -76,7 +76,7 @@ Then send one small real task (about a 20-minute job). Open the thread when it f
 |---|---|
 | `AGENTS.md` | The brief every thread reads first. The one file you fill in. |
 | `REVIEW.md` | What the reviewer checks: what failure looks like, severity, what to skip, the evidence bar, a three-round cap. |
-| `.claude/agents/reviewer.md` | The reviewer: a Fable subagent each thread runs on its own finished work, so you never start a reviewer thread by hand. |
+| `.claude/agents/reviewer.md` | The reviewer: an Opus 5.5 subagent each thread runs on its own finished work, so you never start a reviewer thread by hand. |
 | `reviews/` | One verdict per branch, written by the reviewer. |
 | `DEFAULTS.md` | The rules you want in every project, written once. Setup merges them into each new brief. |
 | `SETUP.md` | The script Claude follows when you paste this repo's link and ask it to set you up. |
