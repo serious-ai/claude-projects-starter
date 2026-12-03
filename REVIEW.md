@@ -28,10 +28,6 @@ Report at most [five] Nits per review.
 
 Each finding cites a `file:line` and says what happens. A claim about behavior needs that citation, never an inference from a name.
 
-## Documents people read
-
-For an output a client or the owner will read, review the rendered file, not only its source. A first screen that isn't the plain-language summary, or a file in a tool's default styles instead of the brand kit, is Important.
-
 ## Rounds
 
 - One reviewer per pull request, with every lens inside it. A second review bot gives conflicting advice.
