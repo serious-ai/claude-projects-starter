@@ -31,7 +31,7 @@ List the exact checks, and the evidence each thread pastes back. You're several 
 
 - Before calling anything done, [run `python3 scripts/check_brief.py` and any tests in the repo] and paste the command and its output into the pull request.
 - Every number, claim or quote carries its source (file name and section, or a URL and the date read) in the same line.
-- Before calling work done, the thread commits it and runs the `reviewer` subagent (`.claude/agents/reviewer.md`, Fable at high effort) on its branch. It fixes every Important finding and re-runs the reviewer until `reviews/<branch>.md` starts `Verdict: ready`, then pastes the output of `python3 scripts/check_reviews.py` into the pull request. The same check runs on every pull request into main, so no separate reviewer thread is needed.
+- Before calling work done, the thread commits it and runs the `reviewer` subagent (`.claude/agents/reviewer.md`, Opus 5.5 at high effort) on its branch. It fixes every Important finding and re-runs the reviewer until `reviews/<branch>.md` starts `Verdict: ready`, then pastes the output of `python3 scripts/check_reviews.py` into the pull request. The same check runs on every pull request into main, so no separate reviewer thread is needed.
 - Findings are Important (blocks the merge), Nit (minor, never blocks) or Pre-existing (a real problem this change didn't introduce).
 - After three review-and-fix rounds, the reviewer stops and asks me instead of starting a fourth.
 - A claim with no pasted evidence counts as unchecked.
@@ -61,7 +61,7 @@ These hold on every run. Your personal CLAUDE.md and local settings stay on your
 - Drafts only. No send, post or publish tools, even when a connected account offers them.
 - No patient health information (PHI), client records or client-identifiable data in any thread, local or cloud. A local thread still sends what it reads to Anthropic. Use public data, our own material, or synthetic samples labeled "Sample data."
 - Every pull request follows `.github/pull_request_template.md`: what changed, the evidence (commands run and their output), what was deleted, and the decisions waiting on me.
-- A pull request waits until its Fable review says `Verdict: ready` and the review check passes. The thread that did the work never writes its own verdict.
+- A pull request waits until its review says `Verdict: ready` and the review check passes. The thread that did the work never writes its own verdict.
 - No secrets, passwords or API keys in the repo or in a thread's messages.
 - No scheduled reminders or routines for a thread's own follow-ups (CI, a review, a merge date, a check-in), because each one lands on my routine list. Track them with pull request notifications, thread messages and a dated note in project memory. A routine I ask for ends its run silently unless something needs me.
 - Local threads start without project memory. Anything a local thread must know lives in this file or the repo's root `CLAUDE.md`. Once a week the coordinator proposes moving what it saved to memory into this file, and I approve it.
