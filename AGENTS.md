@@ -56,7 +56,7 @@ List what stays with you: sends, merges, money, anything a customer sees.
 
 ## Guardrails
 
-These hold on every run. Hooks and local permission rules don't run in cloud threads, even when committed to the repo, so each hard rule is also a GitHub check on every pull request or is set outside Claude (branch protection, connectors switched off, secrets left out).
+These hold on every run. Your personal CLAUDE.md and local settings stay on your computer and never reach a cloud thread, so each hard rule is also a GitHub check on every pull request or is set outside Claude (branch protection, connectors switched off, secrets left out).
 
 - Drafts only. No send, post or publish tools, even when a connected account offers them.
 - No patient health information (PHI), client records or client-identifiable data in any thread, local or cloud. A local thread still sends what it reads to Anthropic. Use public data, our own material, or synthetic samples labeled "Sample data."
