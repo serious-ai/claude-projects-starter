@@ -37,4 +37,4 @@ Each finding cites a `file:line` and says what happens. A claim about behavior n
 
 ## Keep it current
 
-When the same review comment keeps coming back, add a line here. When a change has to be rolled back, save it as a test case for the reviewer: the repo, the commit, the file and line, and what the reviewer should have said.
+When the same review comment keeps coming back, add a line here.
