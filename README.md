@@ -81,7 +81,7 @@ Then send one small real task (about a 20-minute job). Open the thread when it f
 | `DEFAULTS.md` | The rules you want in every project, written once. Setup merges them into each new brief. |
 | `SETUP.md` | The script Claude follows when you paste this repo's link and ask it to set you up. |
 | `CLAUDE.md` | Points Claude Code at `AGENTS.md`. |
-| `examples/` | Eight filled briefs, one per business goal. Copy the closest one over `AGENTS.md`. |
+| `examples/` | Nine filled briefs, one per business goal. Copy the closest one over `AGENTS.md`. |
 | `docs/` | Guardrails that hold in a project, moving from Claude Code, and starting with documents only. |
 | `.github/pull_request_template.md` | What every thread's change has to show: evidence, deletions, decisions for you. |
 | `scripts/check_brief.py` | Holds the brief's shape. Run `python3 scripts/check_brief.py` or pass a path. |
