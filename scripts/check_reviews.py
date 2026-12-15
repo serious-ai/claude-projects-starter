@@ -9,7 +9,8 @@ in two shapes, each on only when its folder exists:
 - Pull requests (`reviews/` exists): the branch needs reviews/<branch>.md whose first line is
   "Verdict: ready" and which names the commit it reviewed on a "Reviewed: <40-character sha>"
   line. Only review files (this branch's reviews/<branch>.md and out/reviews/) may change after
-  that commit, so a review can't go stale. In GitHub the branch check runs on every pull
+  that commit, so a review can't go stale. A review that says changes needed waits (pending), and
+  fails only at round three with no fix pushed after it, when the owner decides. In GitHub the branch check runs on every pull
   request into main from a branch in this repo, whatever the branch is called (set PR_HEAD_SHA
   to the pull request's head commit). A pull request that drops reviews/ while main has it
   fails, and one from a branch cut before main had reviews/ waits until its review is
@@ -32,6 +33,14 @@ import re
 import subprocess
 import sys
 from pathlib import Path
+
+# A review that says changes needed is the normal middle of the review loop, so it waits
+# (pending in review.yml) rather than failing and emailing the owner. It fails only when a
+# person has to act: round three's verdict with no fix pushed after it. review.yml matches
+# WAITING word for word, so change both together.
+CHANGES_NEEDED = "Verdict: changes needed"
+OWNER_DECIDES = "Verdict: changes needed (round 3"
+WAITING = "changes needed, waiting for the fixes and a re-review."
 
 gate = Path(__file__).resolve().parent.parent
 root = Path(os.environ.get("REVIEW_ROOT") or gate).resolve()
@@ -60,7 +69,13 @@ if out.is_dir():
         if not review.is_file():
             problems.append(f"out/{f.name}: no review. Run the reviewer subagent on it.")
         elif first_lines(review)[:1] != ["Verdict: ready"]:
-            problems.append(f"out/{f.name}: review is not 'Verdict: ready'. Fix the Important findings and re-run the reviewer.")
+            verdict = (first_lines(review)[:1] or [""])[0]
+            if verdict.startswith(OWNER_DECIDES):
+                problems.append(f"out/{f.name}: changes needed after three review rounds, so the owner decides. Fix what they choose, then run one confirming pass.")
+            elif verdict.startswith(CHANGES_NEEDED):
+                problems.append(f"out/{f.name}: {WAITING}")
+            else:
+                problems.append(f"out/{f.name}: review is not 'Verdict: ready'. Fix the Important findings and re-run the reviewer.")
     read.append(f"{len(outputs)} out/ file(s) with a ready review")
 
 in_ci = bool(os.environ.get("GITHUB_ACTIONS"))
@@ -99,7 +114,8 @@ if (root / "reviews").is_dir():
             lines = first_lines(review)
             reviewed = next((l.split(":", 1)[1].strip() for l in lines if l.startswith("Reviewed:")), "")
             head = os.environ.get("PR_HEAD_SHA") or git("rev-parse", "HEAD")
-            if lines[:1] != ["Verdict: ready"]:
+            verdict = (lines[:1] or [""])[0]
+            if verdict != "Verdict: ready" and not verdict.startswith(CHANGES_NEEDED):
                 problems.append(f"reviews/{branch}.md: not 'Verdict: ready'. Fix the Important findings and re-run the reviewer.")
             elif not re.fullmatch(r"[0-9a-f]{40}", reviewed) or git("cat-file", "-e", f"{reviewed}^{{commit}}") is None:
                 problems.append(f"reviews/{branch}.md: needs a 'Reviewed: <full 40-character sha>' line naming a commit on this branch.")
@@ -111,7 +127,11 @@ if (root / "reviews").is_dir():
                 # Only review files may change after the reviewed commit: this branch's review and
                 # out/reviews/. Anything else in reviews/, its README included, needs a new review.
                 stale = [p for p in diff.split("\0") if p and p != f"reviews/{branch}.md" and not p.startswith("out/reviews/")]
-                if stale:
+                if verdict.startswith(OWNER_DECIDES) and not stale:
+                    problems.append(f"reviews/{branch}.md: changes needed after three review rounds, so the owner decides. Push what they choose, then run one confirming pass.")
+                elif verdict.startswith(CHANGES_NEEDED):
+                    problems.append(f"reviews/{branch}.md: {WAITING}")
+                elif stale:
                     problems.append(f"reviews/{branch}.md: reviewed {reviewed[:7]}, but {', '.join(stale[:5])} changed since. Re-run the reviewer.")
                 else:
                     read.append(f"independent review ready for {head[:7]}")
