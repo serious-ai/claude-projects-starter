@@ -8,9 +8,12 @@ name: review
 # from a fork, gets no status from this job. Retargeting a pull request to main runs it again,
 # and other edits to a pull request (title, description) don't.
 #
-# A pending status (no review yet, or one older than the head commit) passes the job, so no
-# failure email goes out. A review that says changes needed, or any other problem, posts
-# failure and fails the job. Only a clean run posts success.
+# A pending status (no review yet, one older than the head commit, or one that says changes
+# needed while the thread fixes and re-runs the reviewer) passes the job, so no failure email
+# goes out. Failure, which fails the job and emails the owner, is kept for what needs a person:
+# round three's "owner decides" verdict with no fix pushed after it, a review naming a commit a
+# force-push dropped, a deleted reviews/ folder, or a review file with no verdict. Only a clean
+# run posts success. Pending never lets a pull request merge.
 #
 # A public repo needs one setting first. Since December 2, 2026 GitHub blocks pull_request_target
 # in public repos unless an Actions policy allows it, and the run then fails at startup with no
@@ -80,7 +83,7 @@ jobs:
           echo "::$stop::"
           if [ "$code" -eq 0 ]; then
             state=success; desc=$(printf '%s\n' "$out" | tail -n 1 | cut -c1-140)
-          elif [ -n "$out" ] && ! printf '%s\n' "$out" | grep -qvE ': (missing|no review)\. |, but .* changed since\. Re-run the reviewer\.$'; then
+          elif [ -n "$out" ] && ! printf '%s\n' "$out" | grep -qvE ': (missing|no review)\. |, but .* changed since\. Re-run the reviewer\.$|: changes needed, waiting for the fixes and a re-review\.$'; then
             state=pending; desc="Waiting for an independent review of ${PR_HEAD_SHA:0:7}"
           else
             state=failure; desc=$(printf '%s\n' "$out" | head -n 1 | cut -c1-120)
