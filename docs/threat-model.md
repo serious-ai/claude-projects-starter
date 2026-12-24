@@ -14,7 +14,7 @@ Three at most, in order. Take them from what the owner or client said, with the 
 
 ## Who we plan for
 
-Real people first. "What stops it" names a file, a setting or a test. If nothing does yet, write "nothing yet."
+Real people first. "What stops it" names a file, a setting or a test. If nothing does yet, write "nothing yet." In a public repo, keep those open gaps out of this file and somewhere private.
 
 | Who | What they might try | What stops it |
 | --- | --- | --- |
@@ -44,3 +44,4 @@ This list changes the answers above. Reread the whole file the day any of it hap
 - [Two-step sign-in is on for everyone who can see more than their own records.]
 - [A backup has been restored once as a test.]
 - [Someone is alerted when a scheduled job fails.]
+- [The privacy notice and contracts, a BAA included, are in place for the data it will hold.]
