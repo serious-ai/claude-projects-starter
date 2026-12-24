@@ -1,6 +1,6 @@
 # What this protects, and from whom
 
-A template. Copy it into any repo that holds a build, replace every [bracket], and delete the rows that don't fit. Claude reads it to decide how careful a change needs to be, so the list of what isn't worth guarding matters as much as the list of what is. Without it, Claude guesses, and it usually guesses too strict. Keep it to one page.
+A template. Copy it into any repo that holds a build, replace every [bracket], and delete the rows that don't fit. Claude reads it to decide how careful a change needs to be, so the list of what isn't worth guarding matters as much as the list of what is. Without it, Claude guesses, and it often guesses too strict. Keep it to one page.
 
 Owner: [name]. Last checked against the code: [November 20, 2026].
 
