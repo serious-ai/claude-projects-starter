@@ -24,6 +24,7 @@ Name every repo, folder or file the work touches, and what one thread owns.
 - Cloud environment: [project name], made for this project alone and picked in Project settings, Environment. It holds only this project's environment variables, network secrets and setup script, and no other project uses it.
 - Network: [Full, because we don't yet know every site threads will call | Limited, plus these domains]. Public data only is a rule in this file either way.
 - Read-only sources: [`reference/past-wins/`, the uploaded pricing sheet]. Never edit them.
+- [Before changing code, read `docs/threat-model.md` for how careful the change needs to be.]
 
 ## How a thread checks its own work
 

@@ -1,6 +1,6 @@
 # What this protects, and from whom
 
-A template. Copy it into any repo that holds a build, replace every [bracket], and delete the rows that don't fit. Claude reads it to decide how careful a change needs to be, so the list of what isn't worth guarding matters as much as the list of what is. Without it, Claude guesses, and it often guesses too strict. Keep it to one page.
+A template. Copy it into any repo that holds a build, replace every [bracket], and delete the rows that don't fit. Claude reads it to decide how careful a change needs to be, so the list of what isn't worth guarding matters as much as the list of what is. Without it, Claude guesses, and it often guesses too strict. Keep it to one page. The Guardrails in `AGENTS.md` win wherever the two disagree.
 
 Owner: [name]. Last checked against the code: [November 20, 2026].
 
@@ -24,7 +24,6 @@ Real people first. "What stops it" names a file, a setting or a test. If nothing
 
 ## Never do these without asking the owner
 
-- [Put a real person's details in the repo, the test data or a preview.]
 - [Loosen a sign-in or access rule, or skip its test to get a change through.]
 - [Send data to a service that isn't already on the approved list.]
 
@@ -35,9 +34,8 @@ Effort here slows the work and protects nobody yet. Each line says what would ch
 - [The made-up people in the test data. Changes when the first real record goes in.]
 - [The shared sign-in on the demo. Changes when the demo holds anything real.]
 - [Large attacks on a preview site. Changes at launch.]
-- [Rules from places the product doesn't operate in. Changes with the first customer there.]
 
-A law, a contract term or a signed agreement that already applies never goes on this list.
+A law, a contract term or a signed agreement goes here only after someone has checked that it doesn't apply yet, with who checked, the date, and what would make it apply. If nobody has checked, it goes to the owner as a question.
 
 ## Before the first real user
 
