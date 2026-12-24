@@ -23,9 +23,10 @@ Done when all six have an answer you could turn into a checkable line.
 - If the project builds software, fill in `docs/threat-model.md` with them: what matters most, who you plan for, and what isn't worth guarding yet. It keeps threads careful about the right things. With no build, delete the line in `AGENTS.md` that points to it, and delete the file once their repo exists.
 - Every line should be checkable: "run the tests and paste the summary," never "test your changes."
 - Stay under 16,000 characters. Run `python3 scripts/check_brief.py <path>` if you can, or check the five headings and the length yourself.
-- Show them the finished brief and ask for changes before you save it anywhere.
+- Write the project's goal line from the brief's Goal and Working means lines: one line with an outcome, a number and a date (e.g., "By March 31, every open RFP has a first draft five business days before it's due"). Rules stay in the brief.
+- Show them the finished brief and the goal line, and ask for changes before you save anything.
 
-Done when the check passes and they've said the brief looks right.
+Done when the check passes and they've said the brief and the goal line look right.
 
 ## 3. Put it somewhere
 
@@ -46,9 +47,9 @@ Done when the brief is saved (and pushed, with GitHub) and they have the full te
 
 Tell them, in this order:
 1. Open Claude Code (web, desktop or phone app) and choose **Projects** in the left sidebar. If they don't have it yet, Pro, Max and Ultra users join the waitlist at https://claude.com/form/projects, and Team and Enterprise users ask their workspace Owner to turn Projects on. Until access lands, paste the brief into a Claude chat Project or Cowork project.
-2. Create a project, and pick the repo if they made one.
+2. Create a project, paste the goal line into **What do you want to work on?**, and pick the repo if they made one. In a project that already exists, the goal line goes in Project settings, Memory, **Initial goal**. The coordinator works toward it.
 3. Give the project its own cloud environment. At claude.ai/code, open the new-session screen outside the project, before sending any message. Open the environment selector, the first control in the row under the message box, and choose **New environment** at the bottom of the menu. Name it after the project and give it only this project's environment variables and setup script. Network access starts at Limited: choose Full if they don't yet know which sites threads will call, and tighten it later. Then press **Add environment**. Add any network secrets by editing the saved environment. Then in Project settings, Environment, set **Cloud environment** to it. Never reuse another project's environment, because its keys, setup script and network access reach every thread that runs in it. Until this is set, cloud threads run in a default environment.
-4. Paste into Project settings, Memory, Project instructions: the whole brief with no repo. With a repo, a short version is enough: the goal, the guardrails, and "Read AGENTS.md in the repo first."
+4. Paste into Project settings, General, Project instructions: the whole brief with no repo. With a repo, a short version is enough: the goal, the guardrails, and "Read AGENTS.md in the repo first."
 5. In Project settings, General, set thread model and effort on purpose.
 6. Send this first message: "Propose the threads you'd start for this goal and wait for my go-ahead. At most two at a time. Only post when something finishes or is blocked."
 7. Give it one small real task first (about 20 minutes of work), then read what it assumed before sending more.
