@@ -82,7 +82,7 @@ Then send one small real task (about a 20-minute job). Open the thread when it f
 | `SETUP.md` | The script Claude follows when you paste this repo's link and ask it to set you up. |
 | `CLAUDE.md` | Points Claude Code at `AGENTS.md`. |
 | `examples/` | Nine filled briefs, one per business goal. Copy the closest one over `AGENTS.md`. |
-| `docs/` | Guardrails that hold in a project, moving from Claude Code, and starting with documents only. |
+| `docs/` | Guardrails that hold in a project, moving from Claude Code, starting with documents only, and a one-page `SECURITY.md` threat model to copy into anything you build. |
 | `.github/pull_request_template.md` | What every thread's change has to show: evidence, deletions, decisions for you. |
 | `scripts/check_brief.py` | Holds the brief's shape. Run `python3 scripts/check_brief.py` or pass a path. |
 | `scripts/check_reviews.py` | Holds every pull request into main from a branch in this repo, whatever the branch is called, until its review says `Verdict: ready` and nothing has changed since. The workflow posts the result as the `review` commit status: pending while the review is missing, out of date or says changes needed mid-loop, failure only when a person has to act: round three's "owner decides" verdict with no fix after it, a review with no verdict or one that names a commit a force-push dropped, or a deleted `reviews/` folder. It blocks a merge only once you require `review` in branch protection (step 6 of Path 2). |
