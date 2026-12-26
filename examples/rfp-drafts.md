@@ -6,7 +6,7 @@ Example brief for drafting every proposal in the pipeline against past wins.
 
 - Goal: a first draft for every RFP in the pipeline, each checked against our past wins.
 - For: the sales lead, who owns pricing and sign-off.
-- Working means: every open RFP has a draft five business days before it's due.
+- Working means: every open RFP has a draft five business days before it's due. Today it's one in three, read from the proposals tracker on November 20, 2026.
 - Proved wrong if: drafts need more than an hour of rework each after the first two weeks.
 
 ## Where the work happens

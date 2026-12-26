@@ -6,7 +6,7 @@ Owner: [your name]. Last updated: [November 20, 2026].
 
 ## Who it's for
 
-Write the goal as an outcome, who benefits, and the number that says it's working.
+Write the goal as an outcome, who benefits, the number that says it's working, and where that number stands today.
 
 - Goal: [a first draft for every RFP in our pipeline, each checked against our past wins].
 - For: [our sales team of three, who today spend about two days per proposal].
