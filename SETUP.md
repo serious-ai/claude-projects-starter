@@ -6,7 +6,7 @@ Someone pasted this repo's link into Claude Code and asked you to set them up. Y
 
 Ask each question on its own and wait for the answer. Offer the closest file in `examples/` as a starting point when their goal matches one.
 
-1. **What's the goal?** An outcome for the next quarter, who benefits, and how they'd know it's working. If they give a task ("research clinics"), ask what that task is for.
+1. **What's the goal?** An outcome for the next quarter, who benefits, how they'd know it's working, and where that number stands today, with where they read it. If they give a task ("research clinics"), ask what that task is for.
 2. **When a worker hits something it doesn't have, what should it do?** Ask this one early, because people skip it. The default answer: stop, post the exact file, site or decision it needs, and keep working on what isn't blocked.
 3. **Where does the work happen?** Which folders, files or repos, and what one worker owns. Which parts need their own computer (files that live only on their computer, anything that sends), and which can run in the cloud.
 4. **How should a worker check its own work?** The exact checks, and the evidence it pastes back.
