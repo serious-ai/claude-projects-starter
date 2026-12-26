@@ -10,7 +10,7 @@ Write the goal as an outcome, who benefits, and the number that says it's workin
 
 - Goal: [a first draft for every RFP in our pipeline, each checked against our past wins].
 - For: [our sales team of three, who today spend about two days per proposal].
-- Working means: [every open RFP has a draft five business days before it's due].
+- Working means: [every open RFP has a draft five business days before it's due. Today it's one in three, read from the proposals tracker on November 20, 2026].
 - Proved wrong if: [drafts need more than an hour of rework each after the first two weeks].
 
 ## Where the work happens
