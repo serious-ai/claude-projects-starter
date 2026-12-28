@@ -1,7 +1,7 @@
 Verdict: ready
-Reviewed: d9e28a7821e55f851f45078b2e588f96488886bf
+Reviewed: f5613985514d83a643c22ab0c5be72dbb41d6ac4
 
-Round 2 review of branch `claude/initial-goal-step`, "Add the project goal line to setup and fix the instructions path" (no pull request yet). It covers only what changed since round 1 (`4e37de3`): `SETUP.md`, `docs/start-without-git.md` and the round 1 review file.
+Round 3 review of branch `claude/initial-goal-step`, "Add the project goal line to setup and fix the instructions path". It covers only the merge of main (`14af84a`, pull request 27) into the branch since round 2 (`d9e28a7`).
 
 ## Important
 
@@ -9,21 +9,19 @@ None.
 
 ## Nit
 
-None new. Both from round 1 are fixed:
-
-1. **The interview now asks for the number and the date.** `SETUP.md:9` asks for "the number and date that say it worked", and `SETUP.md:26` builds the goal line from that answer, so Claude no longer has to make up a date.
-2. **The no-Git page now says where the instructions go, in the right order.** `docs/start-without-git.md:9` puts the goal in **What do you want to work on?** at creation, then the brief in Project settings, General, Project instructions once the project exists. That matches https://code.claude.com/docs/en/claude-projects.md (read December 24, 2026).
+None.
 
 ## Pre-existing
 
-Still open from round 1, and none is caused by this change:
+The four from round 2 are still open (repo skills, the phone app, plugins, the Library name), and nothing here touches them. One is new, because the docs changed after round 2:
 
-1. **Repo skills do load in cloud threads now.** `README.md:57`, `docs/moving-from-claude-code.md:16` and `docs/project-guardrails.md:18` say they don't.
-2. **Settings can't be changed from the phone app.** `SETUP.md:49` offers it, and the steps after it use Project settings.
-3. **Plugins aren't added in Project settings.** `docs/moving-from-claude-code.md:10` and `docs/project-guardrails.md:21` say they are. The docs put them at claude.ai/customize/plugins.
-4. **The Library is called the Context tab in the docs.** `README.md:40` and `docs/start-without-git.md:10` say "Library".
+1. **The Projects docs no longer mention a waitlist.** `README.md:19`, `README.md:93` and `SETUP.md:49` send Pro, Max and Ultra users to https://claude.com/form/projects. The docs, read again on December 28, 2026, now say Anthropic might not have turned Projects on for the account, and give no form.
 
 ## What I checked
 
-- `python3 scripts/check_brief.py` printed `AGENTS.md: ok (5,786 of 16,000 characters, 5 of 5 headings)`. `git diff --check` is clean.
-- Nothing in `scripts/`, `.github/`, the reviewer file, `REVIEW.md` or `AGENTS.md` changed, so the review gate is unaffected. The added lines hold no client name, private repo name, local path or email.
+- **The conflict kept both sides.** `SETUP.md:9` asks for "the number and date that say it worked" (this branch) and "where that number stands today, with where they read it" (pull request 27). The phrase it drops, "how they'd know it's working", is covered by the number and date.
+- **Nothing else came in.** `git show --remerge-diff HEAD` shows that one line and nothing more. `AGENTS.md`, `examples/rfp-drafts.md` and `reviews/working-means-baseline.md` match main, and `README.md` and `docs/start-without-git.md` match the branch as reviewed in round 2.
+- **The goal line still reads right.** `SETUP.md:26` takes the outcome, number and date from question 1. Today's number belongs in the brief's Working means line (`AGENTS.md:9` and `AGENTS.md:13`), so the two don't compete.
+- **The docs still agree.** On December 28, 2026 they give the same goal field, Initial goal under Memory, and Project instructions under General.
+- `python3 scripts/check_brief.py` printed `AGENTS.md: ok (5,921 of 16,000 characters, 5 of 5 headings)`, and all nine `examples/*.md` briefs pass. `git diff --check` is clean and no conflict markers remain.
+- Against main, nothing in `scripts/`, `.github/`, the reviewer file, `REVIEW.md` or `AGENTS.md` changes, so the review gate is unaffected.
