@@ -36,7 +36,7 @@ Cloud or laptop doesn't decide it. A project's threads can run in the cloud, on 
 
 1. Open `AGENTS.md` in this repo (or one of the files in `examples/`) and copy the text.
 2. Fill in the brackets with your own goal, folders and rules.
-3. Paste it into whichever you have today: a Claude chat Project's custom instructions, a Claude Cowork project, or the instructions box when you create a Claude Project.
+3. Paste it into whichever you have today: a Claude chat Project's custom instructions, a Claude Cowork project, or a Claude Project's instructions (Project settings, General, Project instructions).
 4. Upload the files the work needs (a folder of SOPs, proposals or client notes). Threads hand back files in the project's Library.
 
 Read `docs/start-without-git.md` first. It covers connectors, which reach every thread.
@@ -46,7 +46,7 @@ Read `docs/start-without-git.md` first. It covers connectors, which reach every 
 1. Click **Use this template** at the top of this page and create a private repo from it.
 2. Edit `AGENTS.md` in your new repo. Replace every bracket with your own lines, or start from the closest file in `examples/`.
 3. Install the Claude GitHub App on that repo: https://github.com/apps/claude/installations/new
-4. In Claude Code, create a project, write a one-line goal (an outcome, like you'd hand a capable hire for a quarter), and point it at the repo.
+4. In Claude Code, create a project, write a one-line goal in **What do you want to work on?** (an outcome, a number and a date, like you'd hand a capable hire for a quarter), and point it at the repo. You can add or change the goal later in Project settings, Memory, **Initial goal**.
 5. Check thread model and effort in Project settings, General, and set them on purpose. In Project settings, Environment, set **Cloud environment** to one made for this project alone, named after it, so no other project's keys or setup reach its threads (`SETUP.md`, section 4, step 3, has the clicks).
 6. Require the review. After your first pull request runs, open Settings, Branches, add a rule for `main`, tick **Require status checks to pass before merging**, pick `review` and set its source to GitHub Actions, so nobody can post it by hand. A workflow on any branch can still post it as GitHub Actions. To close that, give the review its own GitHub App, following the numbered steps at the top of `.github/workflows/review.yml`, and set `review`'s source to that App. Your new repo starts without this, so until you add it the review check reports and holds nothing. If the repo is public, do one thing before that first pull request: allow `pull_request_target` for `review.yml` with the command at the top of that file. GitHub blocks it in public repos by default, and without it the check never runs. GitHub Free can't protect a private repo's branches, so on Free the check stays advisory until the repo goes public or moves to a paid plan (Pro for a personal account, Team for an organization).
 

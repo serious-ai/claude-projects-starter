@@ -6,7 +6,7 @@ You don't need GitHub or any code to use a project. Documents work fine, and thi
 
 1. Pick one folder of documents you keep coming back to: SOPs, proposals, client notes, listings, resumes.
 2. Pick one goal that produces documents from it. "Turn our SOPs into a searchable playbook, one page per process, with the gaps flagged" is a good shape.
-3. Copy `AGENTS.md` from this repo (or the closest file in `examples/`), fill in the brackets, and paste it as the instructions.
+3. Copy `AGENTS.md` from this repo (or the closest file in `examples/`), and fill in the brackets. When you create a Claude Project, put the goal in one line (an outcome, a number and a date) in **What do you want to work on?** Once the project exists, paste the brief into Project settings, General, Project instructions.
 4. Upload the folder, or connect a Drive folder. Threads hand back files in the project's Library.
 5. Send the first message: "Propose the threads you'd start for this goal and wait for my go-ahead. At most two at a time. Only post when something finishes or is blocked."
 
