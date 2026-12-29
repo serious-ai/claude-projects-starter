@@ -46,7 +46,8 @@ The stance behind it: AI on both sides of a claim can raise costs for everyone, 
 
 ## Guardrails
 
-- Lead with fewer denials, fewer prior-auth rounds and faster payment. Never pitch more revenue per visit, and never pitch risk-adjustment (HCC) coding capture.
+- Lead with fewer denials, fewer prior-auth rounds and faster payment. Never lead with more revenue per visit.
+- Risk-adjustment (HCC) coding is a caveat, not a ban. Lead with accuracy: check whether the diagnosis codes hold up against the note, in both directions, before any work that adds codes. Be aware that adding codes sits close to federal enforcement: Kaiser Permanente affiliates paid $556 million to resolve allegations of invalid Medicare Advantage diagnosis codes, with no determination of liability ([Justice Department, January 14, 2026](https://www.justice.gov/opa/pr/kaiser-permanente-affiliates-pay-556m-resolve-false-claims-act-allegations), read December 28, 2026).
 - Hours saved are capacity for work already waiting, never a cut in staff.
 - No patient health information in any thread, local or cloud. A local thread still sends what it reads to Anthropic. De-identify first with a tool that is not a thread, and keep raw files in storage the BAA covers.
 - Client business records (payer contracts, P&Ls) reach a thread only with the practice's written OK naming the AI vendor, with tax IDs and bank details removed first. This line replaces the kit's default ban on client records for this project, and nothing else does.
